@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
+import Link from "next/link";
 import { company } from "@/content/site-data";
 import { withBasePath } from "@/lib/basePath";
 import { Button } from "./ui/Button";
@@ -75,15 +76,28 @@ export function Header() {
         </a>
 
         <nav className="hidden items-center gap-8 lg:flex">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="link-underline text-sm font-medium text-neutral-200 transition-colors hover:text-white"
-            >
-              {link.label}
-            </a>
-          ))}
+          {navLinks.map((link) =>
+            // Chemin de page (ex. "/blog") : next/link applique le préfixe
+            // basePath (aperçu GitHub Pages) ; une balise <a> brute pointerait
+            // vers la racine du domaine et casserait le lien sur cet aperçu.
+            link.href.startsWith("/") ? (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="link-underline text-sm font-medium text-neutral-200 transition-colors hover:text-white"
+              >
+                {link.label}
+              </Link>
+            ) : (
+              <a
+                key={link.href}
+                href={link.href}
+                className="link-underline text-sm font-medium text-neutral-200 transition-colors hover:text-white"
+              >
+                {link.label}
+              </a>
+            ),
+          )}
         </nav>
 
         <div className="flex items-center gap-3">
@@ -117,16 +131,27 @@ export function Header() {
       {open ? (
         <div className="border-t border-white/10 bg-[#0f0f0f] lg:hidden">
           <Container className="flex flex-col gap-1 py-4">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setOpen(false)}
-                className="rounded-lg px-3 py-2.5 text-sm font-medium text-neutral-100 hover:bg-white/10"
-              >
-                {link.label}
-              </a>
-            ))}
+            {navLinks.map((link) =>
+              link.href.startsWith("/") ? (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setOpen(false)}
+                  className="rounded-lg px-3 py-2.5 text-sm font-medium text-neutral-100 hover:bg-white/10"
+                >
+                  {link.label}
+                </Link>
+              ) : (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setOpen(false)}
+                  className="rounded-lg px-3 py-2.5 text-sm font-medium text-neutral-100 hover:bg-white/10"
+                >
+                  {link.label}
+                </a>
+              ),
+            )}
             <div className="mt-2 px-3">
               <Button href="#reservation" size="md" className="w-full" onClick={() => setOpen(false)}>
                 Réserver

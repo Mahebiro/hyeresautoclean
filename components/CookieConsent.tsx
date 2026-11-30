@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 
 const STORAGE_KEY = "hac-cookie-consent";
@@ -49,9 +50,9 @@ export function CookieConsent() {
         <p className="text-center text-sm text-white/85 sm:text-left">
           Ce site utilise un cookie technique pour mémoriser votre choix. Aucun cookie de suivi
           publicitaire n&apos;est utilisé.{" "}
-          <a href="/mentions-legales" className="underline hover:text-white">
+          <Link href="/mentions-legales" className="underline hover:text-white">
             En savoir plus
-          </a>
+          </Link>
           .
         </p>
         <div className="flex shrink-0 gap-3">

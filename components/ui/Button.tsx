@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, type ButtonHTMLAttributes, type ReactNode } from "react";
 import { gsap, hasFinePointer, prefersReducedMotion } from "../motion/gsap";
 
@@ -109,6 +110,17 @@ export function Button(props: ButtonProps) {
   );
 
   if ("href" in props && props.href) {
+    // Lien interne (chemin commençant par "/") : on passe par next/link pour
+    // que le préfixe basePath (aperçu GitHub Pages) soit appliqué — une
+    // balise <a> brute pointerait sinon vers la racine du domaine et casserait
+    // le lien sur cet aperçu.
+    if (props.href.startsWith("/")) {
+      return (
+        <Link ref={linkRef} href={props.href} onClick={props.onClick} className={classes}>
+          {inner}
+        </Link>
+      );
+    }
     return (
       <a ref={linkRef} href={props.href} onClick={props.onClick} className={classes}>
         {inner}
