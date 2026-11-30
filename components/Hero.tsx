@@ -35,13 +35,16 @@ export function Hero() {
           {company.zone}
         </p>
 
-        <h1 className="mt-5 font-display text-[2.6rem] font-black leading-[0.95] tracking-tight text-white sm:text-7xl lg:text-8xl">
+        {/* Nom de la marque : visible et bien en vue, mais ce n'est pas le
+            titre H1 de la page (un seul H1, voir juste en dessous, avec la
+            formulation ciblée pour le référencement local). */}
+        <p className="mt-5 font-display text-[2.6rem] font-black leading-[0.95] tracking-tight text-white sm:text-7xl lg:text-8xl">
           {company.name}
-        </h1>
-
-        <p className="mt-4 text-xs font-medium uppercase tracking-widest text-neutral-300 sm:text-sm">
-          {company.activity}
         </p>
+
+        <h1 className="mt-4 max-w-2xl font-display text-xl font-semibold text-neutral-100 sm:text-3xl">
+          Nettoyage intérieur de voiture à domicile à Hyères et Toulon
+        </h1>
 
         <p className="mt-6 max-w-xl text-lg text-neutral-100 sm:text-2xl">{company.slogan}</p>
 

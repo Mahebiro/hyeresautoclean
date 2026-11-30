@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { company } from "@/content/site-data";
+import { BLOG_CATEGORIES } from "@/content/blog-categories";
+import { villes } from "@/content/villes";
 import { Container } from "./ui/Container";
 
 const footerLinks = [
@@ -7,22 +9,30 @@ const footerLinks = [
   { href: "#formules", label: "Formules" },
   { href: "#reservation", label: "Réservation" },
   { href: "#galerie", label: "Réalisations" },
+  { href: "#avis", label: "Avis" },
   { href: "#histoire", label: "À propos" },
+  { href: "#faq", label: "FAQ" },
   { href: "#contact", label: "Contact" },
 ];
+
+const villeLinks = villes.map((ville) => ({
+  href: `/nettoyage-voiture-${ville.slug}`,
+  label: ville.nom,
+}));
 
 export function Footer() {
   const year = new Date().getFullYear();
 
   return (
     <footer className="border-t border-white/10 bg-[#0a0a0a] pb-[calc(76px+env(safe-area-inset-bottom))] text-neutral-300 md:pb-0">
-      <Container className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-3">
+      <Container className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <p className="font-display text-lg font-bold text-white">{company.name}</p>
           <p className="mt-2 text-sm">{company.activity}</p>
           <p className="mt-1 text-sm text-sky-300">{company.slogan}</p>
           <p className="mt-1 text-sm">{company.zone}</p>
           <p className="mt-3 text-sm">Horaires d&apos;intervention : {company.hours}</p>
+          <p className="mt-1 text-sm">{company.travelFees}.</p>
         </div>
 
         <div>
@@ -35,6 +45,51 @@ export function Footer() {
                 <a href={link.href} className="link-underline transition-colors hover:text-white">
                   {link.label}
                 </a>
+              </li>
+            ))}
+            <li>
+              <Link href="/zone-intervention" className="link-underline transition-colors hover:text-white">
+                Zone d&apos;intervention
+              </Link>
+            </li>
+            <li>
+              <Link href="/blog" className="link-underline transition-colors hover:text-white">
+                Blog &amp; conseils
+              </Link>
+            </li>
+            <li>
+              <Link href="/mentions-legales" className="link-underline transition-colors hover:text-white">
+                Mentions légales
+              </Link>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-white">
+            Zone desservie
+          </p>
+          <ul className="space-y-2 text-sm">
+            {villeLinks.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} className="link-underline transition-colors hover:text-white">
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4 mb-3 text-sm font-semibold uppercase tracking-wider text-white">
+            Blog
+          </p>
+          <ul className="space-y-2 text-sm">
+            {BLOG_CATEGORIES.map((cat) => (
+              <li key={cat.slug}>
+                <Link
+                  href={`/blog/categorie/${cat.slug}`}
+                  className="link-underline transition-colors hover:text-white"
+                >
+                  {cat.label}
+                </Link>
               </li>
             ))}
           </ul>

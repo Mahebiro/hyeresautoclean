@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { addons, formatAddonPrice, formulas } from "@/content/site-data";
+import { addons, company, formatAddonPrice, formulas } from "@/content/site-data";
 import { useSelection } from "@/context/SelectionContext";
 import { AnimatedNumber } from "./motion/AnimatedNumber";
 import { EASE_SOFT, gsap, hasFinePointer, prefersReducedMotion } from "./motion/gsap";
@@ -47,6 +47,7 @@ export function Formules() {
             Même prix pour toutes les voitures, quelle que soit leur taille — citadine, berline ou
             SUV.
           </p>
+          <p className="mt-2 text-center text-sm font-semibold text-sky-300">{company.travelFees}.</p>
         </FadeIn>
 
         {activeAddons.length > 0 ? (

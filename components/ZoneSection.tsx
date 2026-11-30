@@ -1,0 +1,55 @@
+import Link from "next/link";
+import { Button } from "./ui/Button";
+import { Container } from "./ui/Container";
+import { FadeIn } from "./ui/FadeIn";
+import { SectionHeading } from "./ui/SectionHeading";
+import { company, serviceCities } from "@/content/site-data";
+import { villes } from "@/content/villes";
+
+/** Section d'accueil #zone : aperçu de la zone desservie, détail complet sur /zone-intervention. */
+export function ZoneSection() {
+  return (
+    <section id="zone" className="bg-[#0f0f0f] py-20 sm:py-28">
+      <Container>
+        <SectionHeading
+          eyebrow="Zone d'intervention"
+          title="Où j'interviens"
+          subtitle={`${company.travelFees}, tous les jours de 7h à 19h.`}
+        />
+
+        <FadeIn delay={0.1}>
+          <ul className="mx-auto mt-10 flex max-w-3xl flex-wrap justify-center gap-2.5">
+            {serviceCities.map((cityName) => {
+              const ville = villes.find((v) => v.nom === cityName);
+              const href = ville ? `/nettoyage-voiture-${ville.slug}` : cityName === "Hyères" ? "/" : undefined;
+              return (
+                <li key={cityName}>
+                  {href ? (
+                    <Link
+                      href={href}
+                      className="rounded-full border border-white/15 px-4 py-2 text-sm font-semibold text-neutral-100 transition-colors hover:border-white/40 hover:text-white"
+                    >
+                      {cityName}
+                    </Link>
+                  ) : (
+                    <span className="inline-block rounded-full border border-white/10 px-4 py-2 text-sm text-neutral-400">
+                      {cityName}
+                    </span>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </FadeIn>
+
+        <FadeIn delay={0.15}>
+          <div className="mt-10 flex justify-center">
+            <Button href="/zone-intervention" variant="secondary" size="md">
+              Voir toute la zone d&apos;intervention
+            </Button>
+          </div>
+        </FadeIn>
+      </Container>
+    </section>
+  );
+}

@@ -8,7 +8,7 @@ const icons = [HomeIcon, DetailIcon, SearchIcon, ClickIcon];
 
 export function PourquoiNous() {
   return (
-    <section className="bg-[#171717] py-20 sm:py-28">
+    <section id="pourquoi" className="bg-[#171717] py-20 sm:py-28">
       <Container>
         <SectionHeading eyebrow="Pourquoi nous" title="Pourquoi choisir Hyères Auto Clean ?" />
 

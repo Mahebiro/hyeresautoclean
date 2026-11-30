@@ -21,11 +21,15 @@ export const company = {
   instagramHandle: "@hyeres_auto_clean",
   instagramUrl: "https://www.instagram.com/hyeres_auto_clean",
   website: "https://hyeresautoclean.com",
-  // À COMPLÉTER : horaires d'intervention et frais de déplacement, affichés
-  // dans la section Contact et dans l'étape « Date et créneau » de la
-  // réservation.
-  hours: "[HORAIRES]",
-  travelFees: "[FRAIS DE DÉPLACEMENT]",
+  // À REMPLACER par le lien de votre fiche Google Business Profile (dans
+  // Google Maps : votre fiche → « Partager » → « Copier le lien »). Utilisé
+  // uniquement dans les données structurées (JSON-LD) tant que ce lien n'est
+  // pas renseigné, il est simplement omis.
+  googleBusinessUrl: "[URL FICHE GOOGLE BUSINESS]",
+  // Horaires d'intervention et frais de déplacement, affichés dans la
+  // section Contact et dans l'étape « Date et créneau » de la réservation.
+  hours: "Tous les jours, de 7h à 19h",
+  travelFees: "Déplacement gratuit à Hyères, Toulon et alentours",
   // Bouton WhatsApp flottant : numéro au format international, sans « + »,
   // et message prérempli.
   whatsappNumber: "33698249282",
@@ -210,22 +214,29 @@ export const steps = [
 // Ajoutez une ligne pour chaque nouvelle paire de photos ; retirez-en une si
 // vous ne voulez plus l'afficher.
 
+// "formule" : affichée en étiquette sur la paire (ex : "Formule Essentiel").
+// Mettez "[FORMULE]" tant que vous n'avez pas confirmé laquelle a été
+// utilisée pour cette paire précise — ça affiche un repère visible plutôt
+// qu'une fausse information.
 export const beforeAfterItems = [
   {
     id: "ford-tableau",
     label: "Ford F-150",
+    formule: "[FORMULE]",
     before: "/images/galerie/avant-apres/ford-tableau-avant.webp",
     after: "/images/galerie/avant-apres/ford-tableau-apres.webp",
   },
   {
     id: "bmw-pied",
     label: "BMW",
+    formule: "[FORMULE]",
     before: "/images/galerie/avant-apres/bmw-pied-avant.webp",
     after: "/images/galerie/avant-apres/bmw-pied-apres.webp",
   },
   {
     id: "bmw-boite-gants",
     label: "BMW",
+    formule: "[FORMULE]",
     before: "/images/galerie/avant-apres/bmw-boite-gants-avant.webp",
     after: "/images/galerie/avant-apres/bmw-boite-gants-apres.webp",
   },
@@ -237,6 +248,14 @@ export const faq = [
   {
     question: "Où intervenez-vous ?",
     answer: `J'interviens à domicile à ${serviceCities.join(", ")}, ainsi que dans les communes alentour du Var.`,
+  },
+  {
+    question: "Y a-t-il des frais de déplacement ?",
+    answer: "Non, le déplacement est gratuit à Hyères, Toulon et dans les communes alentour.",
+  },
+  {
+    question: "Quels sont vos horaires ?",
+    answer: "J'interviens tous les jours, de 7h à 19h.",
   },
   {
     question: "Dois-je fournir quelque chose pour le nettoyage ?",
@@ -299,6 +318,7 @@ export const seo = {
   titleTemplate: "%s | HYÈRES AUTO CLEAN",
   // Titre des aperçus de partage (Facebook, WhatsApp, X…).
   ogTitle: "Hyères Auto Clean — Nettoyage intérieur auto à domicile, formules à 59 € et 89 €",
-  description:
-    "Nettoyage intérieur automobile à domicile à Hyères, Toulon et dans le Var. Formule Essentiel 59 €, formule Confort 89 € (sièges inclus). Je me déplace chez vous, prix clair, réservation en ligne.",
+  // ≤ 155 caractères : repris tel quel en meta description, og:description et
+  // twitter:description (une seule source, voir app/layout.tsx).
+  description: "Nettoyage intérieur auto à domicile à Hyères, Toulon et alentours. Dès 59 €, déplacement gratuit, 7j/7.",
 };

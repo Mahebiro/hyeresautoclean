@@ -7,7 +7,7 @@ const icons = [ChecklistIcon, CalendarIcon, VanIcon];
 
 export function CommentCaMarche() {
   return (
-    <section className="bg-[#0f0f0f] py-20 sm:py-28">
+    <section id="fonctionnement" className="bg-[#0f0f0f] py-20 sm:py-28">
       <Container>
         <SectionHeading eyebrow="Étapes" title="Comment ça marche ?" />
 

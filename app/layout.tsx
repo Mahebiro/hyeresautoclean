@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Inter, Outfit } from "next/font/google";
 import { Suspense, type ReactNode } from "react";
 import { CookieConsent } from "@/components/CookieConsent";
 import { Footer } from "@/components/Footer";
@@ -48,12 +49,23 @@ export const metadata: Metadata = {
   },
 };
 
+// Polices auto-hébergées par Next.js (next/font) : aucune requête externe à
+// Google Fonts au chargement, et "display: swap" par défaut (texte visible
+// immédiatement avec une police de secours, remplacée sans saut de mise en
+// page une fois la police chargée).
+const inter = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+const outfit = Outfit({ subsets: ["latin"], variable: "--font-display", display: "swap" });
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   const allPrices = formulas.map((formula) => formula.priceFrom);
   const minPrice = Math.min(...allPrices);
   const maxPrice = Math.max(...allPrices);
   const areaServed = serviceCities.map((cityName) => ({ "@type": "City", name: cityName }));
 
+  // Pas d'adresse postale ni d'aggregateRating : l'activité se déplace au
+  // domicile du client (pas de local commercial), et nous n'affichons pas de
+  // note moyenne fictive ici (les vrais avis sont listés dans la section Avis
+  // et peuvent être consultés sur la fiche Google, voir "sameAs" ci-dessous).
   const localBusinessJsonLd = {
     "@context": "https://schema.org",
     "@type": "AutoWash",
@@ -65,46 +77,61 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     url: company.website,
     image: `${company.website}/images/logo/logo.jpg`,
     priceRange: `${minPrice}€–${maxPrice}€`,
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Hyères",
-      addressRegion: "Var",
-      addressCountry: "FR",
+    openingHoursSpecification: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday",
+      ],
+      opens: "07:00",
+      closes: "19:00",
     },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: 43.1198,
-      longitude: 6.1286,
+    founder: {
+      "@type": "Person",
+      name: "Mahé Biro",
+      url: `${company.website}/#histoire`,
     },
-    sameAs: [company.instagramUrl],
-    makesOffer: [
-      ...formulas.map((formula) => ({
-        "@type": "Offer",
-        name: `Formule ${formula.name} — Nettoyage intérieur automobile à domicile`,
-        description: `${formula.tagline}. Durée : ${formula.duration}. ${formula.features.join(", ")}.${
-          formula.excluded?.length ? ` Non inclus : ${formula.excluded.map((e) => e.label).join(", ")}.` : ""
-        }`,
-        priceCurrency: "EUR",
-        price: formula.priceFrom,
-        url: `${company.website}/#formules`,
-        areaServed,
-      })),
-      ...addons
-        .filter((addon) => addon.active)
-        .map((addon) => ({
-          "@type": "Offer",
-          name: `Supplément — ${addon.label}`,
-          ...(addon.description ? { description: addon.description } : {}),
-          priceSpecification: {
-            "@type": "PriceSpecification",
-            priceCurrency: "EUR",
-            ...(addon.priceMax
-              ? { minPrice: addon.price, maxPrice: addon.priceMax }
-              : { price: addon.price }),
-          },
-          url: `${company.website}/#formules`,
-        })),
+    sameAs: [
+      company.instagramUrl,
+      ...(/^https?:\/\//.test(company.googleBusinessUrl) ? [company.googleBusinessUrl] : []),
     ],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Formules de nettoyage intérieur automobile",
+      itemListElement: [
+        ...formulas.map((formula) => ({
+          "@type": "Offer",
+          name: `Formule ${formula.name} — Nettoyage intérieur automobile à domicile`,
+          description: `${formula.tagline}. Durée : ${formula.duration}. ${formula.features.join(", ")}.${
+            formula.excluded?.length ? ` Non inclus : ${formula.excluded.map((e) => e.label).join(", ")}.` : ""
+          }`,
+          priceCurrency: "EUR",
+          price: formula.priceFrom,
+          url: `${company.website}/#formules`,
+          areaServed,
+        })),
+        ...addons
+          .filter((addon) => addon.active)
+          .map((addon) => ({
+            "@type": "Offer",
+            name: `Supplément — ${addon.label}`,
+            ...(addon.description ? { description: addon.description } : {}),
+            priceSpecification: {
+              "@type": "PriceSpecification",
+              priceCurrency: "EUR",
+              ...(addon.priceMax
+                ? { minPrice: addon.price, maxPrice: addon.priceMax }
+                : { price: addon.price }),
+            },
+            url: `${company.website}/#formules`,
+          })),
+      ],
+    },
   };
 
   const faqJsonLd = {
@@ -121,7 +148,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   };
 
   return (
-    <html lang="fr" suppressHydrationWarning>
+    <html lang="fr" suppressHydrationWarning className={`${inter.variable} ${outfit.variable}`}>
       <head>
         {/* Active les états de départ des animations (CSS) uniquement quand
             JavaScript est disponible : sans lui, tout le contenu reste visible. */}

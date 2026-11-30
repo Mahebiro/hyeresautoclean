@@ -17,11 +17,29 @@ export default function robots(): MetadataRoute.Robots {
     };
   }
 
+  // Règle générale pour tous les robots, puis une règle explicite par robot
+  // d'IA connu (ChatGPT, Claude, Perplexity, Gemini/Google AI Overviews,
+  // Bing/Copilot, Apple Intelligence) : beaucoup de ces robots respectent
+  // déjà une règle générale "Allow: /", mais une ligne dédiée par agent
+  // évite toute ambiguïté et documente clairement l'intention.
+  const aiBots = [
+    "GPTBot",
+    "OAI-SearchBot",
+    "ChatGPT-User",
+    "ClaudeBot",
+    "Claude-SearchBot",
+    "Claude-User",
+    "PerplexityBot",
+    "Google-Extended",
+    "Applebot-Extended",
+    "Bingbot",
+  ];
+
   return {
-    rules: {
-      userAgent: "*",
-      allow: "/",
-    },
+    rules: [
+      { userAgent: "*", allow: "/" },
+      ...aiBots.map((userAgent) => ({ userAgent, allow: "/" })),
+    ],
     sitemap: `${company.website}/sitemap.xml`,
   };
 }

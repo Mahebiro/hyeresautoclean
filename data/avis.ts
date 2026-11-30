@@ -39,7 +39,69 @@ export interface Avis {
 // le nom de l'entreprise.
 export const lienAvisGoogle = "[URL AVIS GOOGLE]";
 
+// Ordre : les avis qui parlent de propreté, ponctualité et service à
+// domicile passent en premier, avant ceux qui disent "comme neuf" ou
+// "impeccable" (voir la demande de réorganisation). Le texte de chacun
+// reste strictement inchangé.
 export const avis: Avis[] = [
+  {
+    id: "stephanie",
+    texte:
+      "Prestation au top ! Ponctualité, efficacité et discrétion : tout est parfait. Travail soigné et professionnel. Je recommande à 100 %.",
+    prenom: "Stéphanie H.",
+    ville: null,
+    formule: null,
+    note: 5,
+    source: "Google",
+    date: "Octobre 2026",
+    verifie: true,
+  },
+  {
+    id: "mathias",
+    texte:
+      "J'ai laissé ma voiture à 12h00 à Mahe et je suis revenu à 15h00, la voiture était niquel et Mahe est très professionnel. N'hésitez pas!",
+    prenom: "Mathias",
+    ville: null,
+    formule: null,
+    note: 5,
+    source: "Google",
+    date: "Septembre 2026",
+    verifie: true,
+  },
+  {
+    id: "caroline",
+    texte:
+      "Le service est au top !! Le nettoyage est de qualité et Mahé est très à l'écoute !! JE RECOMMANDE !!",
+    prenom: "Caroline B.",
+    ville: null,
+    formule: null,
+    note: 5,
+    source: "Google",
+    date: "Septembre 2026",
+    verifie: true,
+  },
+  {
+    id: "geoffrey",
+    texte: "Très content de la prestation de Mahé, il a tout le matos travaille soigneusement. Je recommande.",
+    prenom: "Geoffrey M.",
+    ville: null,
+    formule: null,
+    note: 5,
+    source: "Google",
+    date: "Octobre 2026",
+    verifie: true,
+  },
+  {
+    id: "evan",
+    texte: "Bien",
+    prenom: "Evan B.",
+    ville: null,
+    formule: null,
+    note: 4,
+    source: "Google",
+    date: "Septembre 2026",
+    verifie: true,
+  },
   {
     id: "marilyne",
     texte:
@@ -78,29 +140,6 @@ export const avis: Avis[] = [
     verifie: true,
   },
   {
-    id: "evan",
-    texte: "Bien",
-    prenom: "Evan B.",
-    ville: null,
-    formule: null,
-    note: 4,
-    source: "Google",
-    date: "Septembre 2026",
-    verifie: true,
-  },
-  {
-    id: "caroline",
-    texte:
-      "Le service est au top !! Le nettoyage est de qualité et Mahé est très à l'écoute !! JE RECOMMANDE !!",
-    prenom: "Caroline B.",
-    ville: null,
-    formule: null,
-    note: 5,
-    source: "Google",
-    date: "Septembre 2026",
-    verifie: true,
-  },
-  {
     id: "solene",
     texte: "Service très professionnel et super efficace! Ma voiture est comme neuve ! Merci beaucoup !!",
     prenom: "Solene F.",
@@ -109,41 +148,6 @@ export const avis: Avis[] = [
     note: 5,
     source: "Google",
     date: "Septembre 2026",
-    verifie: true,
-  },
-  {
-    id: "mathias",
-    texte:
-      "J'ai laissé ma voiture à 12h00 à Mahe et je suis revenu à 15h00, la voiture était niquel et Mahe est très professionnel. N'hésitez pas!",
-    prenom: "Mathias",
-    ville: null,
-    formule: null,
-    note: 5,
-    source: "Google",
-    date: "Septembre 2026",
-    verifie: true,
-  },
-  {
-    id: "geoffrey",
-    texte: "Très content de la prestation de Mahé, il a tout le matos travaille soigneusement. Je recommande.",
-    prenom: "Geoffrey M.",
-    ville: null,
-    formule: null,
-    note: 5,
-    source: "Google",
-    date: "Octobre 2026",
-    verifie: true,
-  },
-  {
-    id: "stephanie",
-    texte:
-      "Prestation au top ! Ponctualité, efficacité et discrétion : tout est parfait. Travail soigné et professionnel. Je recommande à 100 %.",
-    prenom: "Stéphanie H.",
-    ville: null,
-    formule: null,
-    note: 5,
-    source: "Google",
-    date: "Octobre 2026",
     verifie: true,
   },
 

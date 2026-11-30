@@ -1,20 +1,26 @@
 import { Suspense } from "react";
 import { Avis } from "@/components/Avis";
+import { CommentCaMarche } from "@/components/CommentCaMarche";
 import { Contact } from "@/components/Contact";
+import { DerniersArticles } from "@/components/DerniersArticles";
 import { FAQ } from "@/components/FAQ";
 import { Formules } from "@/components/Formules";
 import { Galerie } from "@/components/Galerie";
 import { Hero } from "@/components/Hero";
 import { MobileActionBar } from "@/components/MobileActionBar";
-import { CommentCaMarche } from "@/components/CommentCaMarche";
 import { PourquoiNous } from "@/components/PourquoiNous";
 import { PresentationCourte } from "@/components/PresentationCourte";
 import { Reservation } from "@/components/Reservation";
 import { Storytelling } from "@/components/Storytelling";
+import { ZoneSection } from "@/components/ZoneSection";
 
 // Chaque section est une frontière <Suspense> : React hydrate la page en
 // plusieurs petites tâches au lieu d'une seule longue (page plus réactive
 // sur mobile), sans aucun changement visible.
+//
+// Ordre des sections : Hero → Formules → Avant/après → Avis → Comment ça
+// marche → Réservation → Pourquoi nous → Mon histoire → Zone d'intervention
+// → Derniers articles du blog → FAQ → Contact.
 export default function Home() {
   return (
     <main>
@@ -28,12 +34,6 @@ export default function Home() {
         <Formules />
       </Suspense>
       <Suspense>
-        <PourquoiNous />
-      </Suspense>
-      <Suspense>
-        <Storytelling />
-      </Suspense>
-      <Suspense>
         <Galerie />
       </Suspense>
       <Suspense>
@@ -44,6 +44,18 @@ export default function Home() {
       </Suspense>
       <Suspense>
         <Reservation />
+      </Suspense>
+      <Suspense>
+        <PourquoiNous />
+      </Suspense>
+      <Suspense>
+        <Storytelling />
+      </Suspense>
+      <Suspense>
+        <ZoneSection />
+      </Suspense>
+      <Suspense>
+        <DerniersArticles />
       </Suspense>
       <Suspense>
         <FAQ />

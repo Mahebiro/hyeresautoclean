@@ -32,8 +32,10 @@ const config: Config = {
         },
       },
       fontFamily: {
+        // Chargées via next/font (app/layout.tsx) : variables CSS avec repli
+        // sur les polices système si elles ne sont pas encore prêtes.
         sans: [
-          "Inter",
+          "var(--font-sans)",
           "system-ui",
           "-apple-system",
           "Segoe UI",
@@ -43,8 +45,8 @@ const config: Config = {
           "sans-serif",
         ],
         display: [
-          "Outfit",
-          "Inter",
+          "var(--font-display)",
+          "var(--font-sans)",
           "system-ui",
           "-apple-system",
           "Segoe UI",
@@ -57,6 +59,6 @@ const config: Config = {
       },
     },
   },
-  plugins: [],
+  plugins: [require("@tailwindcss/typography")],
 };
 export default config;

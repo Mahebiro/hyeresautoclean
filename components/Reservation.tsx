@@ -693,6 +693,10 @@ function Summary({
           {creneau ? ` · ${creneau}` : ""}
         </dd>
       </div>
+      <div className="flex justify-between gap-4">
+        <dt className="text-neutral-300">Déplacement</dt>
+        <dd className="text-right font-semibold text-sky-300">Gratuit</dd>
+      </div>
     </dl>
   );
 
