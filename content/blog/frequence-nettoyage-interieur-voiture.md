@@ -4,8 +4,8 @@ description: "Il n'y a pas une fréquence unique : tout dépend de l'usage. Rep�
 date: "2026-11-30"
 updated: "2026-11-30"
 category: "Entretien & protection"
-cover: "/images/blog/placeholder-cover.webp"
-coverAlt: "Aspirateur et chiffon microfibre posés sur le siège d'une voiture en cours d'entretien, tapis de sol retiré"
+cover: "/images/blog/frequence-nettoyage.webp"
+coverAlt: "Habitacle propre d'une BMW, sièges et plastiques bien entretenus"
 enBref: "Il n'existe pas de fréquence universelle : tout dépend de l'usage du véhicule. Un entretien léger de quelques minutes chaque semaine, complété par un nettoyage plus poussé tous les 1 à 3 mois, convient à un usage intensif (trajets professionnels, VTC, livraison, famille avec enfants ou animaux). Pour un usage occasionnel ou un véhicule qui reste souvent au garage, 2 à 4 fois par an suffisent généralement. Dans le Var, l'été (sable, crème solaire, chaleur) augmente temporairement ce besoin."
 faq:
   - question: "Y a-t-il une fréquence recommandée valable pour tout le monde ?"

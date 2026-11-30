@@ -4,8 +4,8 @@ description: "Un habitacle propre, aéré et bien rangé change le quotidien. Le
 date: "2026-11-30"
 updated: "2026-11-30"
 category: "Odeurs & confort"
-cover: "/images/blog/placeholder-cover.webp"
-coverAlt: "Intérieur de voiture propre et rangé, lumière naturelle"
+cover: "/images/blog/se-sentir-mieux.webp"
+coverAlt: "Intérieur propre et lumineux d'une Volkswagen, portière ouverte, lumière naturelle"
 enBref: "Se sentir mieux dans sa voiture tient surtout à trois choses : un habitacle aéré et sans objets qui traînent, des surfaces et vitres propres qui laissent entrer la lumière, et une routine courte mais régulière plutôt qu'un grand nettoyage une fois par an. Quelques minutes par semaine suffisent à entretenir le confort ; un nettoyage plus complet (formule Essentiel ou Confort) reste utile deux à quatre fois par an pour repartir sur une base saine."
 faq:
   - question: "Combien de temps faut-il pour une routine d'entretien efficace ?"

@@ -4,8 +4,8 @@ description: "Le sable s'incruste vite dans les coutures et sous les tapis aprè
 date: "2026-11-30"
 updated: "2026-11-30"
 category: "Entretien & protection"
-cover: "/images/blog/placeholder-cover.webp"
-coverAlt: "Aspirateur passé dans les coutures d'un siège de voiture avec des grains de sable visibles sur un tapis"
+cover: "/images/blog/sable-apres-plage.webp"
+coverAlt: "Tapis de sol et pédalier d'une Peugeot 208 couverts de poussière et de débris après usage"
 enBref: "Pour enlever le sable dans une voiture, la règle la plus importante est d'agir sur du sable sec, jamais mouillé ou mélangé à de la crème solaire, car l'humidité le fait coller et s'incruster dans les fibres. La méthode consiste à secouer les tapis à l'extérieur, puis à aspirer méthodiquement les sièges en insistant sur les coutures, les recoins et le dessous des sièges. Une serviette ou une housse posée sur le siège avant de monter en maillot de bain limite fortement le sable qui arrive dans l'habitacle."
 faq:
   - question: "Peut-on enlever le sable avec un chiffon humide ?"

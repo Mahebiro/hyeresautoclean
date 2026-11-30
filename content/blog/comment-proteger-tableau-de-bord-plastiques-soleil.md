@@ -4,8 +4,8 @@ description: "Pare-soleil, stationnement à l'ombre, nettoyage avant traitement 
 date: "2026-11-30"
 updated: "2026-11-30"
 category: "Entretien & protection"
-cover: "/images/blog/placeholder-cover.webp"
-coverAlt: "Pare-soleil posé contre le pare-brise d'une voiture garée en plein jour, tableau de bord et plastiques propres visibles à l'intérieur"
+cover: "/images/blog/tableau-de-bord-soleil.webp"
+coverAlt: "Tableau de bord et volant d'une BMW, habitacle éclairé en plein soleil à travers le pare-brise"
 enBref: "Le soleil abîme le tableau de bord et les plastiques par une exposition aux UV répétée dans le temps, qui les dessèche et peut les faire blanchir ou craqueler. Les gestes les plus simples sont un pare-soleil sur le pare-brise et un stationnement à l'ombre quand c'est possible. Avant tout traitement protecteur, les plastiques doivent être nettoyés, sinon on enferme la poussière dessous. Hyères Auto Clean propose un supplément traitement protection plastiques (+5€) à ajouter lors d'un nettoyage, en entretien préventif, pas en réparation de plastiques déjà abîmés."
 faq:
   - question: "Le soleil abîme-t-il vraiment le tableau de bord ?"

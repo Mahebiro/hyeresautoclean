@@ -4,8 +4,8 @@ description: "Pourquoi l'odeur de tabac s'incruste dans une voiture, les méthod
 date: "2026-11-30"
 updated: "2026-11-30"
 category: "Odeurs & confort"
-cover: "/images/blog/placeholder-cover.webp"
-coverAlt: "Intérieur de voiture avec les quatre portières ouvertes et du bicarbonate de soude saupoudré sur un siège en tissu"
+cover: "/images/blog/odeur-tabac.webp"
+coverAlt: "Intérieur propre d'une Peugeot 208, tapis de sol et pédalier nets"
 enBref: "L'odeur de tabac est difficile à enlever car les particules se fixent en profondeur dans les tissus, la mousse des sièges, le ciel de toit et les grilles d'aération. Une aération intensive répétée, du bicarbonate de soude laissé plusieurs heures sur les textiles puis aspiré, et le nettoyage des grilles et du filtre d'habitacle permettent de nettement atténuer l'odeur. Sur une voiture où l'on a fumé pendant des années, mieux vaut être honnête : une disparition totale n'est pas garantie, même avec un nettoyage professionnel."
 faq:
   - question: "Le bicarbonate de soude suffit-il à enlever l'odeur de tabac ?"

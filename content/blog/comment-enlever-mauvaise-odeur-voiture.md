@@ -4,8 +4,8 @@ description: "Humidité, tabac, nourriture, poils d'animaux : comment identifier
 date: "2026-11-30"
 updated: "2026-11-30"
 category: "Odeurs & confort"
-cover: "/images/blog/placeholder-cover.webp"
-coverAlt: "Portières d'une voiture ouvertes pour l'aération, tapis de sol sortis et saupoudrés de bicarbonate de soude avant un nettoyage"
+cover: "/images/blog/mauvaise-odeur.webp"
+coverAlt: "Intérieur propre et aéré d'une Mercedes, tableau de bord et sièges clairs"
 enBref: "Une mauvaise odeur dans une voiture a presque toujours une cause précise : humidité ou moisissure, résidus alimentaires, tabac, poils d'animaux ou tapis mal séchés. Il faut d'abord identifier cette cause, puis la traiter directement (aération, nettoyage, séchage complet, bicarbonate de soude sur les tissus) plutôt que la masquer avec un désodorisant. Si l'odeur est ancienne et très incrustée dans la mousse des sièges ou vient d'un dégât des eaux, un nettoyage à domicile l'améliore nettement mais ne garantit pas une disparition totale."
 faq:
   - question: "Un désodorisant suffit-il à enlever une mauvaise odeur ?"
