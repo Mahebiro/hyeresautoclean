@@ -31,22 +31,22 @@ export default function BlogPage() {
       <main>
         <Breadcrumb items={breadcrumbItems} />
 
-        <section className="bg-[#0f0f0f] py-16 sm:py-20">
+        <section className="bg-merino py-16 sm:py-20">
           <Container className="max-w-3xl text-center">
-            <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-sky-300">
+            <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-veniceblue/70">
               {company.name}
             </p>
-            <h1 className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            <h1 className="font-display text-3xl font-bold tracking-tight text-veniceblue sm:text-4xl">
               Blog &amp; conseils
             </h1>
-            <p className="mt-5 text-lg leading-relaxed text-neutral-300">
+            <p className="mt-5 text-lg leading-relaxed text-veniceblue/70">
               Des conseils concrets pour garder un intérieur de voiture propre et agréable entre deux
               nettoyages : odeurs, taches, poils d&apos;animaux, protection des plastiques, et plus encore.
             </p>
           </Container>
         </section>
 
-        <section className="bg-[#0f0f0f] pb-20 sm:pb-28">
+        <section className="bg-merino pb-20 sm:pb-28">
           <Container>
             <CategoryFilter />
             {posts.length > 0 ? (
@@ -56,7 +56,7 @@ export default function BlogPage() {
                 ))}
               </div>
             ) : (
-              <p className="mt-10 text-center text-neutral-400">Aucun article publié pour le moment.</p>
+              <p className="mt-10 text-center text-veniceblue/50">Aucun article publié pour le moment.</p>
             )}
           </Container>
         </section>

@@ -7,7 +7,7 @@ import { formatFrenchDate } from "@/lib/formatDate";
 
 export function BlogPostCard({ post }: { post: PostSummary }) {
   return (
-    <article className="flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04]">
+    <article className="flex flex-col overflow-hidden rounded-2xl border border-veniceblue/10 bg-white">
       <Link href={`/blog/${post.slug}`} className="relative block aspect-[16/9] w-full">
         <Image
           src={withBasePath(post.cover)}
@@ -20,17 +20,17 @@ export function BlogPostCard({ post }: { post: PostSummary }) {
       <div className="flex flex-1 flex-col p-6">
         <Link
           href={`/blog/categorie/${categorySlugFromLabel(post.category)}`}
-          className="text-xs font-semibold uppercase tracking-widest text-sky-300 hover:text-sky-200"
+          className="text-xs font-semibold uppercase tracking-widest text-veniceblue/70 hover:text-veniceblue"
         >
           {post.category}
         </Link>
-        <h3 className="mt-3 font-display text-lg font-bold leading-snug text-white">
+        <h3 className="mt-3 font-display text-lg font-bold leading-snug text-veniceblue">
           <Link href={`/blog/${post.slug}`} className="link-underline">
             {post.title}
           </Link>
         </h3>
-        <p className="mt-2 flex-1 text-sm leading-relaxed text-neutral-300">{post.description}</p>
-        <p className="mt-4 text-xs text-neutral-500">
+        <p className="mt-2 flex-1 text-sm leading-relaxed text-veniceblue/70">{post.description}</p>
+        <p className="mt-4 text-xs text-veniceblue/50">
           {formatFrenchDate(post.date)} · {post.readingTime} min de lecture
         </p>
       </div>

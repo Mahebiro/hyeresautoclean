@@ -30,11 +30,16 @@ const config: Config = {
           400: "#5aabff",
           500: "#2f8dff",
         },
-        // Pourpre de marque (boutons "Réserver" et barre d'en-tête), repris
-        // de la couleur exacte du logo fourni.
-        purple: {
-          DEFAULT: "#3614A9",
-          light: "#4c1ed1",
+        // Palette de marque fournie (fond beige, titres bleu foncé, boutons
+        // bleu clair) : utilisée à la place du thème sombre précédent.
+        merino: "#F5EEDD",
+        rockblue: {
+          DEFAULT: "#84B3CE",
+          light: "#A4C7DB",
+        },
+        veniceblue: {
+          DEFAULT: "#16587B",
+          light: "#1F6E99",
         },
       },
       fontFamily: {

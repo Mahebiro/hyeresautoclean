@@ -22,7 +22,7 @@ export function BeforeAfterSlider({
   const [percent, setPercent] = useState(50);
 
   return (
-    <div className="relative aspect-[4/5] w-full select-none overflow-hidden rounded-2xl bg-neutral-800">
+    <div className="relative aspect-[4/5] w-full select-none overflow-hidden rounded-2xl bg-neutral-200">
       <Image
         src={withBasePath(after)}
         alt={`${alt} — après le nettoyage intérieur par Hyères Auto Clean`}
@@ -43,7 +43,7 @@ export function BeforeAfterSlider({
       <span className="pointer-events-none absolute left-2 top-2 rounded-full bg-neutral-900/80 px-2.5 py-1 text-xs font-semibold text-white">
         Avant
       </span>
-      <span className="pointer-events-none absolute right-2 top-2 rounded-full bg-sky-300 px-2.5 py-1 text-xs font-semibold text-neutral-950">
+      <span className="pointer-events-none absolute right-2 top-2 rounded-full bg-rockblue px-2.5 py-1 text-xs font-semibold text-veniceblue">
         Après
       </span>
 

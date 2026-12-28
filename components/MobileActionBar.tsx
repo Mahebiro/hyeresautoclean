@@ -49,7 +49,7 @@ export function MobileActionBar() {
 
   return (
     <div
-      className="mobile-action-bar fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#141414]/85 px-4 pt-3 backdrop-blur-md md:hidden"
+      className="mobile-action-bar fixed inset-x-0 bottom-0 z-40 border-t border-veniceblue/10 bg-merino/90 px-4 pt-3 backdrop-blur-md md:hidden"
       style={{ paddingBottom: "calc(0.75rem + env(safe-area-inset-bottom))" }}
       data-shown={shown ? "true" : "false"}
       aria-hidden={!shown}
@@ -57,7 +57,7 @@ export function MobileActionBar() {
     >
       <a
         href="#reservation"
-        className="flex items-center justify-center rounded-full bg-purple py-3 text-sm font-semibold text-white shadow-premium"
+        className="flex items-center justify-center rounded-full bg-rockblue py-3 text-sm font-semibold text-veniceblue shadow-premium"
       >
         Réserver à partir de {prixMinimum} €
       </a>

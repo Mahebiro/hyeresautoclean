@@ -30,15 +30,15 @@ export default function ZoneInterventionPage() {
       <main>
         <Breadcrumb items={breadcrumbItems} />
 
-        <section className="bg-[#0f0f0f] py-16 sm:py-20">
+        <section className="bg-merino py-16 sm:py-20">
           <Container className="max-w-3xl text-center">
-            <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-sky-300">
+            <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-veniceblue/70">
               Zone d&apos;intervention
             </p>
-            <h1 className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            <h1 className="font-display text-3xl font-bold tracking-tight text-veniceblue sm:text-4xl">
               Zone d&apos;intervention : nettoyage intérieur auto à domicile dans le Var
             </h1>
-            <p className="mt-5 text-lg leading-relaxed text-neutral-300">
+            <p className="mt-5 text-lg leading-relaxed text-veniceblue/70">
               J&apos;interviens à domicile pour nettoyer l&apos;intérieur de votre véhicule à{" "}
               {serviceCities.join(", ")}, ainsi que dans les communes alentour du Var. {company.travelFees}
               , tous les jours de 7h à 19h.
@@ -46,9 +46,9 @@ export default function ZoneInterventionPage() {
           </Container>
         </section>
 
-        <section className="bg-[#0f0f0f] pb-16 sm:pb-20">
+        <section className="bg-merino pb-16 sm:pb-20">
           <Container className="max-w-3xl">
-            <h2 className="font-display text-xl font-bold text-white">Les communes desservies</h2>
+            <h2 className="font-display text-xl font-bold text-veniceblue">Les communes desservies</h2>
             <ul className="mt-6 grid gap-3 sm:grid-cols-2">
               {serviceCities.map((cityName) => {
                 const ville = villes.find((v) => v.nom === cityName);
@@ -56,15 +56,15 @@ export default function ZoneInterventionPage() {
                 return (
                   <li
                     key={cityName}
-                    className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-5 py-4"
+                    className="flex items-center justify-between gap-3 rounded-2xl border border-veniceblue/10 bg-white px-5 py-4"
                   >
-                    <span className="font-semibold text-white">{cityName}</span>
+                    <span className="font-semibold text-veniceblue">{cityName}</span>
                     {href ? (
-                      <Link href={href} className="link-underline text-sm text-sky-300 hover:text-sky-200">
+                      <Link href={href} className="link-underline text-sm text-veniceblue hover:text-veniceblue-light">
                         Voir la page →
                       </Link>
                     ) : (
-                      <span className="text-sm text-neutral-400">Déplacement gratuit</span>
+                      <span className="text-sm text-veniceblue/50">Déplacement gratuit</span>
                     )}
                   </li>
                 );
@@ -72,7 +72,7 @@ export default function ZoneInterventionPage() {
             </ul>
 
             <div className="mt-10 flex justify-center">
-              <Button href="/#reservation" variant="purple" size="lg">
+              <Button href="/#reservation" size="lg">
                 Réserver un nettoyage
               </Button>
             </div>

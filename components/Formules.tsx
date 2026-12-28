@@ -17,7 +17,7 @@ export function Formules() {
   const activeAddons = addons.filter((addon) => addon.active);
 
   return (
-    <section id="formules" className="bg-[#171717] py-20 sm:py-28">
+    <section id="formules" className="bg-merino py-20 sm:py-28">
       <Container>
         <SectionHeading
           eyebrow="Nos formules"
@@ -43,31 +43,31 @@ export function Formules() {
         </div>
 
         <FadeIn delay={0.2}>
-          <p className="mt-10 text-center text-sm font-medium text-neutral-300">
+          <p className="mt-10 text-center text-sm font-medium text-veniceblue/70">
             Même prix pour toutes les voitures, quelle que soit leur taille — citadine, berline ou
             SUV.
           </p>
-          <p className="mt-2 text-center text-sm font-semibold text-sky-300">{company.travelFees}.</p>
+          <p className="mt-2 text-center text-sm font-semibold text-veniceblue">{company.travelFees}.</p>
         </FadeIn>
 
         {activeAddons.length > 0 ? (
           <FadeIn delay={0.25}>
             <div className="mt-16">
-              <h3 className="text-center font-display text-xl font-bold text-white">Suppléments</h3>
-              <p className="mt-2 text-center text-sm text-neutral-400">
+              <h3 className="text-center font-display text-xl font-bold text-veniceblue">Suppléments</h3>
+              <p className="mt-2 text-center text-sm text-veniceblue/60">
                 À ajouter à la formule choisie, selon vos besoins.
               </p>
-              <div className="mx-auto mt-8 max-w-xl overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04]">
-                <ul className="divide-y divide-white/10">
+              <div className="mx-auto mt-8 max-w-xl overflow-hidden rounded-2xl border border-veniceblue/10 bg-white">
+                <ul className="divide-y divide-veniceblue/10">
                   {activeAddons.map((addon) => (
                     <li key={addon.id} className="flex items-center justify-between gap-4 px-6 py-4">
                       <span>
-                        <span className="block text-neutral-100">{addon.label}</span>
+                        <span className="block text-veniceblue">{addon.label}</span>
                         {addon.description ? (
-                          <span className="block text-sm text-neutral-400">{addon.description}</span>
+                          <span className="block text-sm text-veniceblue/60">{addon.description}</span>
                         ) : null}
                       </span>
-                      <span className="shrink-0 font-semibold text-white">+{formatAddonPrice(addon)}</span>
+                      <span className="shrink-0 font-semibold text-veniceblue">+{formatAddonPrice(addon)}</span>
                     </li>
                   ))}
                 </ul>
@@ -160,10 +160,10 @@ function FormulaCard({
       <div
         ref={cardRef}
         id={`formule-${formula.id}`}
-        className={`relative flex h-full scroll-mt-28 flex-col rounded-3xl border p-8 text-white [transform-style:preserve-3d] ${
+        className={`relative flex h-full scroll-mt-28 flex-col rounded-3xl border p-8 text-veniceblue [transform-style:preserve-3d] ${
           isFeatured
-            ? "premium-halo border-sky-300/40 bg-[#222224]"
-            : "border-white/10 bg-white/[0.04]"
+            ? "premium-halo border-veniceblue/30 bg-rockblue/15"
+            : "border-veniceblue/10 bg-white"
         }`}
       >
         {/* Reflets : balayage lent (formule mise en avant) et reflet qui suit la souris. */}
@@ -172,32 +172,32 @@ function FormulaCard({
           <span
             ref={glareRef}
             className={`invisible absolute left-1/2 top-1/2 -ml-40 -mt-40 h-80 w-80 rounded-full opacity-0 blur-2xl ${
-              isFeatured ? "bg-white/[0.12]" : "bg-white/[0.08]"
+              isFeatured ? "bg-veniceblue/[0.10]" : "bg-veniceblue/[0.06]"
             }`}
           />
         </span>
 
         {formula.badge ? (
-          <span className="absolute -top-3 left-8 rounded-full bg-sky-300 px-3 py-1 text-xs font-bold uppercase tracking-wide text-neutral-950">
+          <span className="absolute -top-3 left-8 rounded-full bg-rockblue px-3 py-1 text-xs font-bold uppercase tracking-wide text-veniceblue">
             {formula.badge}
           </span>
         ) : null}
 
         <h3 className="font-display text-2xl font-bold">{formula.name}</h3>
-        <p className="mt-2 text-sm text-neutral-300">{formula.tagline}</p>
+        <p className="mt-2 text-sm text-veniceblue/70">{formula.tagline}</p>
 
         <p className="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1">
           <span className="font-display text-4xl font-bold">
             À partir de <AnimatedNumber value={formula.priceFrom} duration={1.1} /> €
           </span>
-          <span className="text-sm text-neutral-300">Durée : {formula.duration}</span>
+          <span className="text-sm text-veniceblue/70">Durée : {formula.duration}</span>
         </p>
 
         <ul ref={listRef} data-checklist="" className="mt-6 flex-1 space-y-3">
           {formula.features.map((feature) => (
             <li key={feature} className="flex items-start gap-2.5 text-sm">
-              <CheckIcon className="text-sky-300" />
-              <span className="text-neutral-100">{feature}</span>
+              <CheckIcon className="text-veniceblue" />
+              <span className="text-veniceblue">{feature}</span>
             </li>
           ))}
         </ul>
@@ -205,15 +205,15 @@ function FormulaCard({
         {/* Prestations non incluses : affichées clairement, pas en petit. */}
         {formula.excluded?.map((item) => (
           <div key={item.label} className="mt-5 rounded-2xl border border-red-400/40 bg-red-500/10 px-4 py-3">
-            <p className="flex items-start gap-2.5 font-semibold text-red-200">
+            <p className="flex items-start gap-2.5 font-semibold text-red-700">
               <span aria-hidden="true" className="text-lg leading-5">
                 ✗
               </span>
               {item.label}
             </p>
             {item.hint ? (
-              <p className="mt-1 pl-6 text-sm text-neutral-200">
-                <a href="#formule-confort" className="underline underline-offset-2 hover:text-white">
+              <p className="mt-1 pl-6 text-sm text-veniceblue/70">
+                <a href="#formule-confort" className="underline underline-offset-2 hover:text-veniceblue">
                   {item.hint}
                 </a>
               </p>

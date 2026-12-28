@@ -7,7 +7,7 @@ import { SectionHeading } from "./ui/SectionHeading";
 
 export function Galerie() {
   return (
-    <section id="galerie" className="bg-[#171717] py-20 sm:py-28">
+    <section id="galerie" className="bg-merino py-20 sm:py-28">
       <Container>
         <SectionHeading
           eyebrow="Réalisations"
@@ -23,7 +23,7 @@ export function Galerie() {
             const formuleConfirmee = item.formule && !item.formule.startsWith("[");
             return (
               <FadeIn key={item.id} delay={index * 0.1}>
-                <div className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04]">
+                <div className="overflow-hidden rounded-2xl border border-veniceblue/10 bg-white">
                   <BeforeAfterSlider
                     before={item.before}
                     after={item.after}
@@ -31,7 +31,7 @@ export function Galerie() {
                     sizes="(min-width: 640px) 33vw, 100vw"
                   />
                   {formuleConfirmee ? (
-                    <p className="px-5 py-3 text-center text-xs font-semibold uppercase tracking-wide text-sky-300">
+                    <p className="px-5 py-3 text-center text-xs font-semibold uppercase tracking-wide text-veniceblue">
                       {item.formule}
                     </p>
                   ) : null}

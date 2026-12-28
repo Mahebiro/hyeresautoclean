@@ -7,7 +7,7 @@ export function CategoryFilter({ activeSlug }: { activeSlug?: string }) {
       <Link
         href="/blog"
         className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
-          !activeSlug ? "bg-white text-neutral-900" : "border border-white/15 text-neutral-200 hover:border-white/40"
+          !activeSlug ? "bg-rockblue text-veniceblue" : "border border-veniceblue/20 text-veniceblue/80 hover:border-veniceblue/50"
         }`}
       >
         Tous les articles
@@ -18,8 +18,8 @@ export function CategoryFilter({ activeSlug }: { activeSlug?: string }) {
           href={`/blog/categorie/${cat.slug}`}
           className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
             activeSlug === cat.slug
-              ? "bg-white text-neutral-900"
-              : "border border-white/15 text-neutral-200 hover:border-white/40"
+              ? "bg-rockblue text-veniceblue"
+              : "border border-veniceblue/20 text-veniceblue/80 hover:border-veniceblue/50"
           }`}
         >
           {cat.label}

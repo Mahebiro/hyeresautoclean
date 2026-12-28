@@ -4,13 +4,13 @@ import { Container } from "@/components/ui/Container";
 
 export default function NotFound() {
   return (
-    <main className="flex min-h-[70vh] items-center bg-[#0f0f0f] py-20">
+    <main className="flex min-h-[70vh] items-center bg-merino py-20">
       <Container className="max-w-xl text-center">
-        <p className="text-sm font-semibold uppercase tracking-widest text-sky-300">Erreur 404</p>
-        <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+        <p className="text-sm font-semibold uppercase tracking-widest text-veniceblue/70">Erreur 404</p>
+        <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-veniceblue sm:text-4xl">
           Cette page n&apos;existe pas (ou plus)
         </h1>
-        <p className="mt-4 text-lg leading-relaxed text-neutral-300">
+        <p className="mt-4 text-lg leading-relaxed text-veniceblue/70">
           Le lien que vous avez suivi est peut-être incorrect, ou la page a été déplacée. Voici
           quelques pages utiles pour continuer votre visite.
         </p>

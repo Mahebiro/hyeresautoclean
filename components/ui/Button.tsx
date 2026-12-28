@@ -4,34 +4,29 @@ import Link from "next/link";
 import { useEffect, useRef, type ButtonHTMLAttributes, type ReactNode } from "react";
 import { gsap, hasFinePointer, prefersReducedMotion } from "../motion/gsap";
 
-type Variant = "primary" | "secondary" | "ghost" | "outlineLight" | "purple";
+type Variant = "primary" | "secondary" | "ghost" | "outlineLight";
 type Size = "md" | "lg";
 
 // Couleur de fond, et couleur de « remplissage » qui monte au survol.
-// Le site est sur fond sombre : contrastes vérifiés (WCAG AA).
+// Le site est sur fond clair (beige) : contrastes vérifiés (WCAG AA).
 const variantClasses: Record<Variant, { base: string; fill: string }> = {
-  // Bouton principal : blanc sur fond sombre.
+  // Bouton principal : bleu clair de marque, texte bleu foncé.
   primary: {
-    base: "bg-white text-neutral-900 shadow-premium disabled:bg-neutral-500",
-    fill: "bg-sky-200",
+    base: "bg-rockblue text-veniceblue shadow-premium disabled:bg-neutral-300",
+    fill: "bg-rockblue-light",
   },
-  // Bouton secondaire : contour clair, se remplit de blanc au survol.
+  // Bouton secondaire : contour bleu foncé, se remplit de bleu clair au survol.
   secondary: {
-    base: "bg-transparent text-white hover:text-neutral-900 border border-white/50 disabled:text-white/40",
-    fill: "bg-white",
+    base: "bg-transparent text-veniceblue border border-veniceblue/40 disabled:text-veniceblue/40",
+    fill: "bg-rockblue",
   },
   ghost: {
-    base: "bg-transparent text-white hover:text-neutral-900 border border-white/25 disabled:text-white/40",
-    fill: "bg-white",
+    base: "bg-transparent text-veniceblue border border-veniceblue/25 disabled:text-veniceblue/40",
+    fill: "bg-rockblue",
   },
   outlineLight: {
-    base: "bg-transparent text-white hover:text-neutral-900 border border-white/50 disabled:text-white/40",
-    fill: "bg-white",
-  },
-  // Boutons "Réserver" : fond pourpre de marque, texte blanc.
-  purple: {
-    base: "bg-purple text-white shadow-premium disabled:bg-neutral-500",
-    fill: "bg-purple-light",
+    base: "bg-transparent text-veniceblue border border-veniceblue/40 disabled:text-veniceblue/40",
+    fill: "bg-rockblue",
   },
 };
 

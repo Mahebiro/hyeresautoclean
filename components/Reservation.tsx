@@ -8,6 +8,7 @@ import { AnimatedNumber } from "./motion/AnimatedNumber";
 import { EASE_SOFT, gsap, prefersReducedMotion, useIsomorphicLayoutEffect } from "./motion/gsap";
 import { scrollToSection } from "./motion/MotionProvider";
 import { Container } from "./ui/Container";
+import { DropletsBackground } from "./ui/DropletsBackground";
 import { FadeIn } from "./ui/FadeIn";
 import { SectionHeading } from "./ui/SectionHeading";
 
@@ -204,11 +205,11 @@ export function Reservation() {
 
   if (status === "success") {
     return (
-      <section id="reservation" className="bg-[#171717] py-20 sm:py-28">
+      <section id="reservation" className="bg-merino py-20 sm:py-28">
         <Container className="max-w-2xl text-center">
           <FadeIn>
-            <h2 className="font-display text-3xl font-bold text-white">Demande bien reçue !</h2>
-            <p className="mt-4 text-white/80">
+            <h2 className="font-display text-3xl font-bold text-veniceblue">Demande bien reçue !</h2>
+            <p className="mt-4 text-veniceblue/80">
               Merci, votre demande de réservation a bien été envoyée. Je vous recontacte rapidement
               pour confirmer votre créneau.
             </p>
@@ -221,8 +222,9 @@ export function Reservation() {
   const isLast = step === STEPS.length - 1;
 
   return (
-    <section id="reservation" className="bg-[#171717] py-20 sm:py-28">
-      <Container className="max-w-6xl">
+    <section id="reservation" className="relative overflow-hidden bg-merino py-20 sm:py-28">
+      <DropletsBackground />
+      <Container className="relative max-w-6xl">
         <SectionHeading
           eyebrow="Réservation"
           title="Demander ma réservation"
@@ -309,7 +311,7 @@ export function Reservation() {
                     </Field>
                     <fieldset aria-describedby={errors.creneau ? "erreur-creneau" : undefined}>
                       <legend className="text-sm font-semibold text-neutral-900">
-                        Créneau souhaité <span className="text-sky-600">*</span>
+                        Créneau souhaité <span className="text-veniceblue">*</span>
                       </legend>
                       <div className="mt-3 grid grid-cols-3 gap-3">
                         {CRENEAUX.map((creneau) => (
@@ -442,9 +444,9 @@ export function Reservation() {
                 <button
                   type="submit"
                   disabled={status === "sending"}
-                  className="group relative isolate inline-flex items-center justify-center gap-2 overflow-hidden rounded-full bg-neutral-900 px-7 py-3.5 text-base font-semibold text-white disabled:cursor-not-allowed disabled:bg-neutral-300"
+                  className="group relative isolate inline-flex items-center justify-center gap-2 overflow-hidden rounded-full bg-rockblue px-7 py-3.5 text-base font-semibold text-veniceblue disabled:cursor-not-allowed disabled:bg-neutral-300"
                 >
-                  <span aria-hidden="true" className="btn-fill pointer-events-none absolute inset-0 -z-10 rounded-[inherit] bg-neutral-700" />
+                  <span aria-hidden="true" className="btn-fill pointer-events-none absolute inset-0 -z-10 rounded-[inherit] bg-rockblue-light" />
                   {isLast ? (status === "sending" ? "Envoi en cours…" : "Demander ma réservation") : "Continuer"}
                   {!isLast ? <span aria-hidden="true">→</span> : null}
                 </button>
@@ -500,7 +502,7 @@ function StepFormule({
             <span className="mt-4 block space-y-1.5 text-sm">
               {formula.features.map((feature) => (
                 <span key={feature} className="flex items-start gap-2">
-                  <span aria-hidden="true" className="mt-0.5 text-sky-500">✓</span>
+                  <span aria-hidden="true" className="mt-0.5 text-rockblue">✓</span>
                   {feature}
                 </span>
               ))}
@@ -531,7 +533,7 @@ function Progress({ step }: { step: number }) {
         <span className="hidden sm:inline">{STEPS[step]}</span>
       </div>
       <div
-        className="mt-3 h-1 overflow-hidden rounded-full bg-neutral-900/10"
+        className="mt-3 h-1 overflow-hidden rounded-full bg-veniceblue/10"
         role="progressbar"
         aria-label="Avancement de la réservation"
         aria-valuemin={1}
@@ -539,13 +541,13 @@ function Progress({ step }: { step: number }) {
         aria-valuenow={step + 1}
       >
         <div
-          className="reservation-progress h-full origin-left rounded-full bg-neutral-900"
+          className="reservation-progress h-full origin-left rounded-full bg-veniceblue"
           style={{ transform: `scaleX(${(step + 1) / STEPS.length})` }}
         />
       </div>
       <ol className="mt-3 hidden grid-cols-4 gap-2 text-xs text-neutral-700/60 sm:grid">
         {STEPS.map((label, i) => (
-          <li key={label} className={i <= step ? "font-semibold text-neutral-900" : undefined}>
+          <li key={label} className={i <= step ? "font-semibold text-veniceblue" : undefined}>
             {label}
           </li>
         ))}
@@ -573,14 +575,14 @@ function ChoiceCard({
 }) {
   return (
     <label
-      className={`choice-card relative block cursor-pointer rounded-2xl border-2 transition-colors duration-300 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-sky-400 has-[:focus-visible]:ring-offset-2 ${
+      className={`choice-card relative block cursor-pointer rounded-2xl border-2 transition-colors duration-300 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-veniceblue/40 has-[:focus-visible]:ring-offset-2 ${
         large ? "p-6" : "p-4"
       } ${
         checked
-          ? "border-neutral-900 bg-neutral-900 text-white"
+          ? "border-veniceblue bg-veniceblue text-white"
           : invalid
             ? "border-red-400 bg-white text-neutral-900"
-            : "border-neutral-900/10 bg-white text-neutral-900 hover:border-neutral-900/40"
+            : "border-neutral-900/10 bg-white text-neutral-900 hover:border-veniceblue/40"
       }`}
     >
       <input
@@ -594,7 +596,7 @@ function ChoiceCard({
       <span
         aria-hidden="true"
         className={`absolute right-3 top-3 flex h-5 w-5 items-center justify-center rounded-full border text-[11px] transition-colors ${
-          checked ? "border-white bg-white text-neutral-900" : "border-neutral-900/20"
+          checked ? "border-white bg-white text-veniceblue" : "border-neutral-900/20"
         }`}
       >
         {checked ? "✓" : ""}
@@ -622,7 +624,7 @@ function Field({
   return (
     <div>
       <label htmlFor={id} className="block text-sm font-semibold text-neutral-900">
-        {label} {required ? <span className="text-sky-600">*</span> : null}
+        {label} {required ? <span className="text-veniceblue">*</span> : null}
       </label>
       {children({
         id,
@@ -665,19 +667,19 @@ function Summary({
   const details = (
     <dl className="space-y-3 text-sm">
       <div className="flex justify-between gap-4">
-        <dt className="text-neutral-300">Formule</dt>
+        <dt className="text-veniceblue/60">Formule</dt>
         <dd className="text-right font-semibold">{chosen ? `${chosen.name} · ${chosen.priceFrom} €` : "—"}</dd>
       </div>
       {selection.addonIds.map((id) => {
         const addon = activeAddons.find((a) => a.id === id);
         return addon ? (
           <div key={id} className="flex justify-between gap-4">
-            <dt className="text-white/70">{addon.label}</dt>
+            <dt className="text-veniceblue/60">{addon.label}</dt>
             <dd className="text-right font-semibold">
               {addon.priceMax ? (
                 <>
                   +{formatAddonPrice(addon)}
-                  <span className="block text-xs font-normal text-white/70">ajusté sur place selon l&apos;état</span>
+                  <span className="block text-xs font-normal text-veniceblue/60">ajusté sur place selon l&apos;état</span>
                 </>
               ) : (
                 `+${formatAddonPrice(addon)}`
@@ -687,15 +689,15 @@ function Summary({
         ) : null;
       })}
       <div className="flex justify-between gap-4">
-        <dt className="text-neutral-300">Date</dt>
+        <dt className="text-veniceblue/60">Date</dt>
         <dd className="text-right font-semibold first-letter:uppercase">
           {date ? formatDate(date) : "—"}
           {creneau ? ` · ${creneau}` : ""}
         </dd>
       </div>
       <div className="flex justify-between gap-4">
-        <dt className="text-neutral-300">Déplacement</dt>
-        <dd className="text-right font-semibold text-sky-300">Gratuit</dd>
+        <dt className="text-veniceblue/60">Déplacement</dt>
+        <dd className="text-right font-semibold text-veniceblue">Gratuit</dd>
       </div>
     </dl>
   );
@@ -719,19 +721,19 @@ function Summary({
       {/* Desktop : récapitulatif toujours visible à droite. */}
       <aside
         aria-label="Récapitulatif de la réservation"
-        className="sticky top-28 hidden rounded-3xl border border-white/10 bg-white/[0.06] p-8 text-white lg:block"
+        className="sticky top-28 hidden rounded-3xl border border-veniceblue/10 bg-white p-8 text-veniceblue shadow-premium lg:block"
       >
-        <p className="text-xs font-semibold uppercase tracking-widest text-sky-300">Récapitulatif</p>
+        <p className="text-xs font-semibold uppercase tracking-widest text-veniceblue/70">Récapitulatif</p>
         <div className="mt-6">{details}</div>
-        <div className="mt-8 flex items-end justify-between border-t border-white/10 pt-6">
-          <span className="text-sm text-neutral-300">Total estimé</span>
+        <div className="mt-8 flex items-end justify-between border-t border-veniceblue/10 pt-6">
+          <span className="text-sm text-veniceblue/60">Total estimé</span>
           {total}
         </div>
       </aside>
 
       {/* Mobile : replié en bas d'écran pendant la réservation. */}
       <div className="sticky bottom-3 z-10 lg:hidden" style={{ marginBottom: "env(safe-area-inset-bottom)" }}>
-        <div className="rounded-2xl border border-white/10 bg-[#141414]/95 text-white shadow-premium backdrop-blur-md">
+        <div className="rounded-2xl border border-veniceblue/10 bg-white/95 text-veniceblue shadow-premium backdrop-blur-md">
           <button
             type="button"
             onClick={() => setOpen((o) => !o)}
@@ -740,8 +742,8 @@ function Summary({
             className="flex w-full items-center justify-between gap-4 px-5 py-4"
           >
             <span className="text-left">
-              <span className="block text-xs font-semibold uppercase tracking-widest text-sky-300">Récapitulatif</span>
-              <span className="text-sm text-white/70">{chosen ? chosen.name : "Aucune formule"}</span>
+              <span className="block text-xs font-semibold uppercase tracking-widest text-veniceblue/70">Récapitulatif</span>
+              <span className="text-sm text-veniceblue/60">{chosen ? chosen.name : "Aucune formule"}</span>
             </span>
             <span className="flex items-center gap-3">
               <span className="font-display text-2xl font-bold">
@@ -759,7 +761,7 @@ function Summary({
               </span>
             </span>
           </button>
-          <div id="recap-mobile" hidden={!open} className="border-t border-white/10 px-5 py-4">
+          <div id="recap-mobile" hidden={!open} className="border-t border-veniceblue/10 px-5 py-4">
             {details}
           </div>
         </div>

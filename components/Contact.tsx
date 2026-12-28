@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { company, serviceCities } from "@/content/site-data";
 import { whatsappHref } from "./WhatsAppButton";
 import { Container } from "./ui/Container";
+import { DropletsBackground } from "./ui/DropletsBackground";
 import { FadeIn } from "./ui/FadeIn";
 import { ReservationCta } from "./ui/ReservationCta";
 import { SectionHeading } from "./ui/SectionHeading";
@@ -52,8 +53,9 @@ export function Contact() {
   ];
 
   return (
-    <section id="contact" className="bg-[#171717] py-20 sm:py-28">
-      <Container className="max-w-4xl">
+    <section id="contact" className="relative overflow-hidden bg-merino py-20 sm:py-28">
+      <DropletsBackground />
+      <Container className="relative max-w-4xl">
         <SectionHeading eyebrow="Contact" title="Une question ? Contactez-moi directement" />
 
         <div className="mt-12 grid gap-5 sm:grid-cols-2">
@@ -84,13 +86,13 @@ function ContactCard({
   external?: boolean;
 }) {
   const content = (
-    <div className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-5 transition-colors hover:border-white/30">
-      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/10 text-sky-300">
+    <div className="flex items-center gap-4 rounded-2xl border border-veniceblue/10 bg-white p-5 transition-colors hover:border-veniceblue/30">
+      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-rockblue/20 text-veniceblue">
         {icon}
       </div>
       <div>
-        <p className="text-xs font-semibold uppercase tracking-wide text-neutral-400">{label}</p>
-        <p className="font-semibold text-white">{value}</p>
+        <p className="text-xs font-semibold uppercase tracking-wide text-veniceblue/60">{label}</p>
+        <p className="font-semibold text-veniceblue">{value}</p>
       </div>
     </div>
   );

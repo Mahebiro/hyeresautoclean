@@ -2,13 +2,15 @@
 
 import { withBasePath } from "@/lib/basePath";
 import { Container } from "./ui/Container";
+import { DropletsBackground } from "./ui/DropletsBackground";
 import { FadeIn } from "./ui/FadeIn";
 import { SectionHeading } from "./ui/SectionHeading";
 
 export function VideoProcede() {
   return (
-    <section className="bg-[#0f0f0f] py-20 sm:py-28">
-      <Container>
+    <section className="relative overflow-hidden bg-merino py-20 sm:py-28">
+      <DropletsBackground />
+      <Container className="relative">
         <SectionHeading
           eyebrow="En vidéo"
           title="Le nettoyage en action"
@@ -16,7 +18,7 @@ export function VideoProcede() {
         />
 
         <FadeIn delay={0.1}>
-          <div className="mx-auto mt-14 max-w-sm overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04]">
+          <div className="mx-auto mt-14 max-w-sm overflow-hidden rounded-2xl border border-veniceblue/10 bg-white">
             <video
               className="aspect-[9/16] w-full object-cover"
               src={withBasePath("/videos/procede-nettoyage.mp4")}

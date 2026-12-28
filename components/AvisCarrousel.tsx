@@ -128,27 +128,27 @@ export function AvisCarrousel({ items }: { items: AvisType[] }) {
 
 function CarteAvis({ avis: item }: { avis: AvisType }) {
   return (
-    <figure className="mr-6 flex w-[300px] shrink-0 select-none flex-col rounded-3xl border border-white/10 bg-white/[0.04] p-7 sm:w-[440px] sm:p-9">
+    <figure className="mr-6 flex w-[300px] shrink-0 select-none flex-col rounded-3xl border border-veniceblue/10 bg-white p-7 sm:w-[440px] sm:p-9">
       {item.note ? (
         <div className="flex items-center justify-between gap-3">
-          <Stars rating={item.note} size={16} className="text-white" />
+          <Stars rating={item.note} size={16} className="text-veniceblue" />
         </div>
       ) : null}
-      <blockquote className="mt-5 flex-1 font-display text-[17px] leading-snug text-white sm:text-lg">
-        <span aria-hidden="true" className="mr-1 text-sky-300">
+      <blockquote className="mt-5 flex-1 font-display text-[17px] leading-snug text-veniceblue sm:text-lg">
+        <span aria-hidden="true" className="mr-1 text-rockblue">
           «
         </span>
         {item.texte}
-        <span aria-hidden="true" className="ml-1 text-sky-300">
+        <span aria-hidden="true" className="ml-1 text-rockblue">
           »
         </span>
       </blockquote>
-      <figcaption className="mt-6 flex items-end justify-between gap-4 border-t border-white/10 pt-5">
+      <figcaption className="mt-6 flex items-end justify-between gap-4 border-t border-veniceblue/10 pt-5">
         <div>
-          <p className="font-semibold text-white">{item.prenom}</p>
-          <p className="mt-0.5 text-sm text-neutral-300">{item.date}</p>
+          <p className="font-semibold text-veniceblue">{item.prenom}</p>
+          <p className="mt-0.5 text-sm text-veniceblue/70">{item.date}</p>
         </div>
-        <p className="shrink-0 text-xs text-neutral-400">Avis {item.source}</p>
+        <p className="shrink-0 text-xs text-veniceblue/60">Avis {item.source}</p>
       </figcaption>
     </figure>
   );

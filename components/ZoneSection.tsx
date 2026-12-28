@@ -9,7 +9,7 @@ import { villes } from "@/content/villes";
 /** Section d'accueil #zone : aperçu de la zone desservie, détail complet sur /zone-intervention. */
 export function ZoneSection() {
   return (
-    <section id="zone" className="bg-[#0f0f0f] py-20 sm:py-28">
+    <section id="zone" className="bg-merino py-20 sm:py-28">
       <Container>
         <SectionHeading
           eyebrow="Zone d'intervention"
@@ -27,12 +27,12 @@ export function ZoneSection() {
                   {href ? (
                     <Link
                       href={href}
-                      className="rounded-full border border-white/15 px-4 py-2 text-sm font-semibold text-neutral-100 transition-colors hover:border-white/40 hover:text-white"
+                      className="rounded-full border border-veniceblue/20 px-4 py-2 text-sm font-semibold text-veniceblue transition-colors hover:border-veniceblue/50 hover:bg-white"
                     >
                       {cityName}
                     </Link>
                   ) : (
-                    <span className="inline-block rounded-full border border-white/10 px-4 py-2 text-sm text-neutral-400">
+                    <span className="inline-block rounded-full border border-veniceblue/10 px-4 py-2 text-sm text-veniceblue/60">
                       {cityName}
                     </span>
                   )}

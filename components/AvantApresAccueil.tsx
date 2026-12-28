@@ -1,13 +1,15 @@
 import { accueilBeforeAfterItems } from "@/content/site-data";
 import { BeforeAfterSlider } from "./ui/BeforeAfterSlider";
 import { Container } from "./ui/Container";
+import { DropletsBackground } from "./ui/DropletsBackground";
 import { FadeIn } from "./ui/FadeIn";
 import { SectionHeading } from "./ui/SectionHeading";
 
 export function AvantApresAccueil() {
   return (
-    <section className="bg-[#171717] py-20 sm:py-28">
-      <Container>
+    <section className="relative overflow-hidden bg-merino py-20 sm:py-28">
+      <DropletsBackground />
+      <Container className="relative">
         <SectionHeading
           eyebrow="Avant / après"
           title="Ce que ça change concrètement"
@@ -19,7 +21,7 @@ export function AvantApresAccueil() {
             const formuleConfirmee = item.formule && !item.formule.startsWith("[");
             return (
               <FadeIn key={item.id} delay={index * 0.1}>
-                <div className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04]">
+                <div className="overflow-hidden rounded-2xl border border-veniceblue/10 bg-white">
                   <BeforeAfterSlider
                     before={item.before}
                     after={item.after}
@@ -27,7 +29,7 @@ export function AvantApresAccueil() {
                     sizes="(min-width: 640px) 33vw, 100vw"
                   />
                   {formuleConfirmee ? (
-                    <p className="px-5 py-3 text-center text-xs font-semibold uppercase tracking-wide text-sky-300">
+                    <p className="px-5 py-3 text-center text-xs font-semibold uppercase tracking-wide text-veniceblue">
                       {item.formule}
                     </p>
                   ) : null}

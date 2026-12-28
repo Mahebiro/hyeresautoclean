@@ -50,14 +50,14 @@ export default async function BlogCategoryPage({ params }: { params: Promise<{ c
       <main>
         <Breadcrumb items={breadcrumbItems} />
 
-        <section className="bg-[#0f0f0f] py-16 sm:py-20">
+        <section className="bg-merino py-16 sm:py-20">
           <Container className="max-w-3xl text-center">
-            <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-sky-300">Catégorie</p>
-            <h1 className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">{label}</h1>
+            <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-veniceblue/70">Catégorie</p>
+            <h1 className="font-display text-3xl font-bold tracking-tight text-veniceblue sm:text-4xl">{label}</h1>
           </Container>
         </section>
 
-        <section className="bg-[#0f0f0f] pb-20 sm:pb-28">
+        <section className="bg-merino pb-20 sm:pb-28">
           <Container>
             <CategoryFilter activeSlug={categorie} />
             {posts.length > 0 ? (
@@ -67,7 +67,7 @@ export default async function BlogCategoryPage({ params }: { params: Promise<{ c
                 ))}
               </div>
             ) : (
-              <p className="mt-10 text-center text-neutral-400">
+              <p className="mt-10 text-center text-veniceblue/50">
                 Aucun article publié dans cette catégorie pour le moment.
               </p>
             )}

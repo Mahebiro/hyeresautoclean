@@ -11,14 +11,14 @@ export function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="bg-[#0f0f0f] py-20 sm:py-28">
+    <section id="faq" className="bg-merino py-20 sm:py-28">
       <Container className="max-w-3xl">
         <SectionHeading eyebrow="Questions fréquentes" title="Foire aux questions" />
 
         {/* La liste apparaît d'un seul bloc : chaque question est toujours
             visible et cliquable, quelle que soit sa position à l'écran. */}
         <FadeIn>
-          <div className="mt-12 divide-y divide-white/10 rounded-2xl border border-white/10">
+          <div className="mt-12 divide-y divide-veniceblue/10 rounded-2xl border border-veniceblue/10 bg-white">
             {faq.map((item, index) => {
               const isOpen = openIndex === index;
               const answerId = `faq-reponse-${index}`;
@@ -31,9 +31,9 @@ export function FAQ() {
                       aria-controls={answerId}
                       className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
                     >
-                      <span className="font-semibold text-white">{item.question}</span>
+                      <span className="font-semibold text-veniceblue">{item.question}</span>
                       <span
-                        className={`shrink-0 text-neutral-400 transition-transform ${isOpen ? "rotate-45" : ""}`}
+                        className={`shrink-0 text-veniceblue/50 transition-transform ${isOpen ? "rotate-45" : ""}`}
                       >
                         <PlusIcon />
                       </span>
@@ -41,7 +41,7 @@ export function FAQ() {
                     <p
                       id={answerId}
                       hidden={!isOpen}
-                      className="px-6 pb-5 text-sm leading-relaxed text-neutral-300"
+                      className="px-6 pb-5 text-sm leading-relaxed text-veniceblue/70"
                     >
                       {item.answer}
                     </p>

@@ -11,10 +11,10 @@ html {
   }
 }
 
-/* Site sur fond sombre (noir / gris). */
+/* Site sur fond clair (beige). */
 body {
-  color: #e5e5e5;
-  background-color: #0f0f0f;
+  color: #16587b;
+  background-color: #f5eedd;
 }
 
 /* Hauteur du header sticky (h-16 / sm:h-20) : le hero passe dessous. */
@@ -159,7 +159,7 @@ html.lenis body {
 }
 /* Reflet lumineux qui traverse lentement la carte, comme sur une carrosserie. */
 .card-sheen {
-  background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.1) 45%, rgba(255, 255, 255, 0.18) 50%, rgba(255, 255, 255, 0.1) 55%, transparent 80%);
+  background: linear-gradient(105deg, transparent 20%, rgba(22, 88, 123, 0.08) 45%, rgba(22, 88, 123, 0.14) 50%, rgba(22, 88, 123, 0.08) 55%, transparent 80%);
   transform: translateX(0) skewX(-12deg);
   animation: card-sheen 7s cubic-bezier(0.45, 0, 0.25, 1) infinite;
   animation-delay: 1.5s;

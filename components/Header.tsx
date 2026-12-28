@@ -21,7 +21,7 @@ export function Header() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-purple">
+    <header className="sticky top-0 z-50 border-b border-merino/10 bg-veniceblue">
       <Container className="flex h-16 items-center justify-between sm:h-20">
         <a href="#top" className="flex items-center">
           <Image
@@ -43,7 +43,7 @@ export function Header() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="link-underline text-sm font-medium text-neutral-200 transition-colors hover:text-white"
+                className="link-underline text-sm font-medium text-merino/80 transition-colors hover:text-merino"
               >
                 {link.label}
               </Link>
@@ -51,7 +51,7 @@ export function Header() {
               <a
                 key={link.href}
                 href={link.href}
-                className="link-underline text-sm font-medium text-neutral-200 transition-colors hover:text-white"
+                className="link-underline text-sm font-medium text-merino/80 transition-colors hover:text-merino"
               >
                 {link.label}
               </a>
@@ -63,8 +63,7 @@ export function Header() {
           <Button
             href="#reservation"
             size="md"
-            variant="purple"
-            className="hidden border-2 border-white sm:inline-flex"
+            className="hidden border-2 border-merino sm:inline-flex"
           >
             Réserver
           </Button>
@@ -72,7 +71,7 @@ export function Header() {
             aria-label="Ouvrir le menu"
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/30 text-white lg:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-merino/30 text-merino lg:hidden"
           >
             {open ? (
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -88,7 +87,7 @@ export function Header() {
       </Container>
 
       {open ? (
-        <div className="border-t border-white/10 bg-[#0f0f0f] lg:hidden">
+        <div className="border-t border-merino/10 bg-veniceblue lg:hidden">
           <Container className="flex flex-col gap-1 py-4">
             {navLinks.map((link) =>
               link.href.startsWith("/") ? (
@@ -96,7 +95,7 @@ export function Header() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="rounded-lg px-3 py-2.5 text-sm font-medium text-neutral-100 hover:bg-white/10"
+                  className="rounded-lg px-3 py-2.5 text-sm font-medium text-merino hover:bg-white/10"
                 >
                   {link.label}
                 </Link>
@@ -105,20 +104,14 @@ export function Header() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="rounded-lg px-3 py-2.5 text-sm font-medium text-neutral-100 hover:bg-white/10"
+                  className="rounded-lg px-3 py-2.5 text-sm font-medium text-merino hover:bg-white/10"
                 >
                   {link.label}
                 </a>
               ),
             )}
             <div className="mt-2 px-3">
-              <Button
-                href="#reservation"
-                size="md"
-                variant="purple"
-                className="w-full"
-                onClick={() => setOpen(false)}
-              >
+              <Button href="#reservation" size="md" className="w-full" onClick={() => setOpen(false)}>
                 Réserver
               </Button>
             </div>

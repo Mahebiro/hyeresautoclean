@@ -108,13 +108,13 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
       <main>
         <Breadcrumb items={breadcrumbItems} />
 
-        <article className="bg-[#0f0f0f] py-16 sm:py-20">
+        <article className="bg-merino py-16 sm:py-20">
           <Container className="max-w-3xl">
-            <p className="text-xs font-semibold uppercase tracking-widest text-sky-300">{post.category}</p>
-            <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            <p className="text-xs font-semibold uppercase tracking-widest text-veniceblue/70">{post.category}</p>
+            <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-veniceblue sm:text-4xl">
               {post.title}
             </h1>
-            <p className="mt-4 text-sm text-neutral-400">
+            <p className="mt-4 text-sm text-veniceblue/60">
               Publié le {formatFrenchDate(post.date)}
               {post.updated && post.updated !== post.date ? ` · Mis à jour le ${formatFrenchDate(post.updated)}` : ""}
               {" · "}
@@ -132,9 +132,9 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
               />
             </div>
 
-            <div className="mt-8 rounded-2xl border border-sky-300/20 bg-sky-300/[0.06] p-6">
-              <p className="text-xs font-semibold uppercase tracking-widest text-sky-300">En bref</p>
-              <p className="mt-2 leading-relaxed text-neutral-100">{post.enBref}</p>
+            <div className="mt-8 rounded-2xl border border-veniceblue/20 bg-white p-6">
+              <p className="text-xs font-semibold uppercase tracking-widest text-veniceblue/70">En bref</p>
+              <p className="mt-2 leading-relaxed text-veniceblue">{post.enBref}</p>
             </div>
 
             <div className="mt-8">
@@ -143,7 +143,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
 
             {/* Contenu rendu côté serveur à partir du Markdown (lisible sans JavaScript). */}
             <div
-              className="prose prose-invert mt-10 max-w-none prose-headings:font-display prose-headings:font-bold prose-a:text-sky-300 prose-strong:text-white"
+              className="prose mt-10 max-w-none prose-headings:font-display prose-headings:font-bold prose-headings:text-veniceblue prose-p:text-veniceblue/80 prose-a:text-veniceblue prose-strong:text-veniceblue prose-li:text-veniceblue/80 prose-blockquote:border-veniceblue/30 prose-blockquote:text-veniceblue/70"
               dangerouslySetInnerHTML={{ __html: post.html }}
             />
 
@@ -164,7 +164,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
         </article>
 
         {related.length > 0 ? (
-          <section className="bg-[#0f0f0f] pb-20 sm:pb-28">
+          <section className="bg-merino pb-20 sm:pb-28">
             <Container className="max-w-5xl">
               <RelatedPosts posts={related} />
             </Container>
