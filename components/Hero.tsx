@@ -1,5 +1,5 @@
 import { company, formulas } from "@/content/site-data";
-import { avis, noteMoyenne } from "@/data/avis";
+import { avis, noteGoogleConfirmee } from "@/data/avis";
 import { Button } from "./ui/Button";
 import { Container } from "./ui/Container";
 
@@ -9,12 +9,13 @@ import { Container } from "./ui/Container";
  * l'espace sans surcharger. Sans image ni animation : affichage immédiat.
  */
 export function Hero() {
-  const moyenne = noteMoyenne();
   const prix = formulas.map((formula) => `${formula.name} ${formula.priceFrom} €`).join(" · ");
   const reperes = [
     prix,
     "Je me déplace chez vous",
-    moyenne !== null ? `${moyenne.toLocaleString("fr-FR")} ★ sur ${avis.length} avis Google` : null,
+    noteGoogleConfirmee !== null
+      ? `${noteGoogleConfirmee.toLocaleString("fr-FR")} ★ sur ${avis.length} avis Google`
+      : `${avis.length} avis Google`,
   ].filter((item): item is string => Boolean(item));
 
   return (
