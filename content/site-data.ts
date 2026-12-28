@@ -30,6 +30,9 @@ export const company = {
   // section Contact et dans l'étape « Date et créneau » de la réservation.
   hours: "Tous les jours, de 7h à 19h",
   travelFees: "Déplacement gratuit à Hyères, Toulon et alentours",
+  // Affiché dans le formulaire de réservation (étape « Date et créneau » et
+  // récapitulatif) : aucun paiement n'est demandé au moment de la réservation.
+  paymentInfo: "Paiement à la fin du nettoyage, une fois la prestation terminée.",
   // Bouton WhatsApp flottant : numéro au format international, sans « + »,
   // et message prérempli.
   whatsappNumber: "33698249282",

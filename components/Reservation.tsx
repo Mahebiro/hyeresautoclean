@@ -296,6 +296,8 @@ export function Reservation() {
                       Horaires d&apos;intervention : {company.hours}
                       <br />
                       Frais de déplacement : {company.travelFees}
+                      <br />
+                      {company.paymentInfo}
                     </p>
                     <Field label="Date souhaitée" required error={errors.date}>
                       {(props) => (
@@ -698,6 +700,10 @@ function Summary({
       <div className="flex justify-between gap-4">
         <dt className="text-veniceblue/60">Déplacement</dt>
         <dd className="text-right font-semibold text-veniceblue">Gratuit</dd>
+      </div>
+      <div className="flex justify-between gap-4">
+        <dt className="text-veniceblue/60">Paiement</dt>
+        <dd className="text-right font-semibold text-veniceblue">À la fin du nettoyage</dd>
       </div>
     </dl>
   );
