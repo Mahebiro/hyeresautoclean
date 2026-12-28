@@ -181,7 +181,8 @@ html.lenis body {
   visibility: hidden;
   transform: translate3d(0, 28px, 0);
 }
-.js [data-split-heading] {
+.js [data-split-heading],
+.js [data-split-letters] {
   opacity: 0;
   visibility: hidden;
 }

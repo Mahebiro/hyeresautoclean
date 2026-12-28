@@ -1,12 +1,13 @@
 import { company, formulas } from "@/content/site-data";
 import { avis, noteGoogleConfirmee } from "@/data/avis";
+import { SplitLetters } from "./motion/SplitLetters";
 import { Button } from "./ui/Button";
 import { Container } from "./ui/Container";
 
 /**
- * Haut de page : le nom en grand, la phrase d'accroche et les deux boutons,
- * centrés. Une ligne de repères (prix, déplacement, note Google) complète
- * l'espace sans surcharger. Sans image ni animation : affichage immédiat.
+ * Haut de page : le nom en grand (révélé lettre par lettre dès l'arrivée sur
+ * le site), la phrase d'accroche et les deux boutons, centrés. Une ligne de
+ * repères (prix, déplacement, note Google) complète l'espace sans surcharger.
  */
 export function Hero() {
   const prix = formulas.map((formula) => `${formula.name} ${formula.priceFrom} €`).join(" · ");
@@ -39,9 +40,12 @@ export function Hero() {
         {/* Nom de la marque : visible et bien en vue, mais ce n'est pas le
             titre H1 de la page (un seul H1, voir juste en dessous, avec la
             formulation ciblée pour le référencement local). */}
-        <p className="mt-5 font-display text-[2.6rem] font-black leading-[0.95] tracking-tight text-white sm:text-7xl lg:text-8xl">
+        <SplitLetters
+          as="p"
+          className="mt-5 font-display text-[2.6rem] font-black leading-[0.95] tracking-tight text-white sm:text-7xl lg:text-8xl"
+        >
           {company.name}
-        </p>
+        </SplitLetters>
 
         <h1 className="mt-4 max-w-2xl font-display text-xl font-semibold text-neutral-100 sm:text-3xl">
           Nettoyage intérieur de voiture à domicile à Hyères et Toulon
