@@ -188,7 +188,7 @@ function FormulaCard({
 
         <p className="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1">
           <span className="font-display text-4xl font-bold">
-            <AnimatedNumber value={formula.priceFrom} duration={1.1} /> €
+            À partir de <AnimatedNumber value={formula.priceFrom} duration={1.1} /> €
           </span>
           <span className="text-sm text-neutral-300">Durée : {formula.duration}</span>
         </p>

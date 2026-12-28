@@ -97,12 +97,7 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <Button
-            href="#reservation"
-            size="md"
-            variant={transparent ? "secondary" : "primary"}
-            className="hidden sm:inline-flex"
-          >
+          <Button href="#reservation" size="md" variant="primary" className="hidden sm:inline-flex">
             Réserver
           </Button>
           <button
