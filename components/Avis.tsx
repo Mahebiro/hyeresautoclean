@@ -1,4 +1,5 @@
-import { avis, lienAvisGoogle, noteGoogleConfirmee, type Avis as AvisType } from "@/data/avis";
+import { avis, lienAvisGoogle, noteGoogleConfirmee } from "@/data/avis";
+import { AvisCarrousel } from "./AvisCarrousel";
 import { FadeIn } from "./ui/FadeIn";
 import { Container } from "./ui/Container";
 import { SplitHeading } from "./motion/SplitHeading";
@@ -10,10 +11,10 @@ const RECHERCHE_GOOGLE = "https://www.google.com/maps/search/?api=1&query=Hy%C3%
 
 /**
  * Avis clients : note (si confirmée) + nombre total d'avis Google, puis les
- * avis eux-mêmes — carrousel à glisser manuellement sur mobile (sans
- * défilement automatique), grille de 3 colonnes sur ordinateur. Les 12 avis
- * sont dans le HTML (texte signalé comme "coupé" exclu de l'affichage tant
- * qu'il n'est pas complété, pour ne jamais montrer un avis tronqué ou un
+ * avis eux-mêmes sur une seule ligne, en défilement continu et qu'on peut
+ * aussi glisser à tout moment (voir AvisCarrousel). Les 12 avis sont dans
+ * le HTML (texte signalé comme "coupé" exclu de l'affichage tant qu'il
+ * n'est pas complété, pour ne jamais montrer un avis tronqué ou un
  * placeholder visible en ligne). Les avis se modifient dans data/avis.ts.
  */
 export function Avis() {
@@ -52,23 +53,9 @@ export function Avis() {
         </div>
       </Container>
 
-      {/* Mobile : glissé manuel (overflow-x + snap), aucun défilement
-          automatique. Ordinateur : grille de 3 colonnes. */}
-      <Container className="mt-14 sm:mt-16">
-        <div className="-mx-4 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-2 sm:hidden">
-          {avisAffichables.map((item) => (
-            <div key={item.id} className="w-[85%] shrink-0 snap-start">
-              <CarteAvis avis={item} />
-            </div>
-          ))}
-        </div>
-
-        <div className="hidden gap-8 sm:grid sm:grid-cols-3">
-          {avisAffichables.map((item) => (
-            <CarteAvis key={item.id} avis={item} />
-          ))}
-        </div>
-      </Container>
+      <div className="mt-14 sm:mt-16">
+        <AvisCarrousel items={avisAffichables} />
+      </div>
 
       <Container>
         <FadeIn>
@@ -88,33 +75,5 @@ export function Avis() {
         </FadeIn>
       </Container>
     </section>
-  );
-}
-
-function CarteAvis({ avis: item }: { avis: AvisType }) {
-  return (
-    <figure className="flex h-full flex-col rounded-3xl border border-white/10 bg-white/[0.04] p-7 sm:p-9">
-      {item.note ? (
-        <div className="flex items-center justify-between gap-3">
-          <Stars rating={item.note} size={16} className="text-white" />
-        </div>
-      ) : null}
-      <blockquote className="mt-5 flex-1 font-display text-[17px] leading-snug text-white sm:text-lg">
-        <span aria-hidden="true" className="mr-1 text-sky-300">
-          «
-        </span>
-        {item.texte}
-        <span aria-hidden="true" className="ml-1 text-sky-300">
-          »
-        </span>
-      </blockquote>
-      <figcaption className="mt-6 flex items-end justify-between gap-4 border-t border-white/10 pt-5">
-        <div>
-          <p className="font-semibold text-white">{item.prenom}</p>
-          <p className="mt-0.5 text-sm text-neutral-300">{item.date}</p>
-        </div>
-        <p className="shrink-0 text-xs text-neutral-400">Avis {item.source}</p>
-      </figcaption>
-    </figure>
   );
 }
