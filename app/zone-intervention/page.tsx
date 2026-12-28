@@ -69,7 +69,16 @@ export default function ZoneInterventionPage() {
                   </li>
                 );
               })}
+              <li
+                aria-hidden="true"
+                className="flex items-center justify-center rounded-2xl border border-veniceblue/10 bg-white px-5 py-4 tracking-widest text-veniceblue/40"
+              >
+                •••
+              </li>
             </ul>
+            <p className="mt-4 text-center text-sm text-veniceblue/50">
+              Et bien d&apos;autres communes alentour du Var — contactez-moi pour vérifier votre secteur.
+            </p>
 
             <div className="mt-10 flex justify-center">
               <Button href="/#reservation" size="lg">

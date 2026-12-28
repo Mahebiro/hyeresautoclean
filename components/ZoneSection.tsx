@@ -39,7 +39,15 @@ export function ZoneSection() {
                 </li>
               );
             })}
+            <li aria-hidden="true">
+              <span className="inline-flex items-center rounded-full border border-veniceblue/10 px-4 py-2 text-sm tracking-widest text-veniceblue/40">
+                •••
+              </span>
+            </li>
           </ul>
+          <p className="mt-3 text-center text-sm text-veniceblue/50">
+            Et bien d&apos;autres communes alentour, n&apos;hésitez pas à me contacter.
+          </p>
         </FadeIn>
 
         <FadeIn delay={0.15}>

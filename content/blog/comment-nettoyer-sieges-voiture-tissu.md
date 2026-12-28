@@ -77,7 +77,7 @@ Si l'entretien des sièges s'accompagne aussi de poils d'animaux ou d'une odeur 
 
 La méthode décrite ici convient bien pour un entretien régulier fait soi-même. Mais un nettoyage en profondeur, avec un équipement adapté de type injection-extraction, va souvent plus loin qu'un nettoyage maison classique : il extrait davantage de saleté et d'humidité du tissu au lieu de la redéposer en surface.
 
-La formule [Confort](/#formules) (89€) inclut justement le nettoyage des sièges, en plus de l'habitacle complet. Elle est particulièrement utile quand les sièges n'ont pas été nettoyés depuis longtemps, ou après une période d'usage intensif, pour repartir sur un intérieur propre et agréable.
+La formule [Confort](/#formules) (95€) inclut justement le nettoyage des sièges, en plus de l'habitacle complet. Elle est particulièrement utile quand les sièges n'ont pas été nettoyés depuis longtemps, ou après une période d'usage intensif, pour repartir sur un intérieur propre et agréable.
 
 ## En résumé
 

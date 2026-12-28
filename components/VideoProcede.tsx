@@ -2,15 +2,13 @@
 
 import { withBasePath } from "@/lib/basePath";
 import { Container } from "./ui/Container";
-import { DropletsBackground } from "./ui/DropletsBackground";
 import { FadeIn } from "./ui/FadeIn";
 import { SectionHeading } from "./ui/SectionHeading";
 
 export function VideoProcede() {
   return (
-    <section className="relative overflow-hidden bg-merino py-20 sm:py-28">
-      <DropletsBackground />
-      <Container className="relative">
+    <section className="bg-merino py-20 sm:py-28">
+      <Container>
         <SectionHeading
           eyebrow="En vidéo"
           title="Le nettoyage en action"

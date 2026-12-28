@@ -20,8 +20,8 @@ import { ZoneSection } from "@/components/ZoneSection";
 // plusieurs petites tâches au lieu d'une seule longue (page plus réactive
 // sur mobile), sans aucun changement visible.
 //
-// Ordre des sections : Hero → Avant/après (accueil) → Formules → Vidéo du
-// procédé → Réalisations (avant/après) → Avis → Comment ça marche →
+// Ordre des sections : Hero → Avant/après (accueil) → Formules → Mes
+// prestations (photos) → Vidéo du procédé → Avis → Comment ça marche →
 // Réservation → Pourquoi nous → Mon histoire → Zone d'intervention →
 // Derniers articles du blog → FAQ → Contact.
 export default function Home() {
@@ -40,10 +40,10 @@ export default function Home() {
         <Formules />
       </Suspense>
       <Suspense>
-        <VideoProcede />
+        <Galerie />
       </Suspense>
       <Suspense>
-        <Galerie />
+        <VideoProcede />
       </Suspense>
       <Suspense>
         <Avis />

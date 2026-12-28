@@ -65,7 +65,7 @@ Si la voiture sert régulièrement à ce type de trajet, il peut être utile d'a
 
 Un nettoyage régulier à l'aspirateur suffit la plupart du temps pour gérer le sable au fil de l'été. Mais après plusieurs sorties à la plage, le sable peut finir par s'incruster plus profondément dans le tissu des sièges, au-delà de ce qu'un aspirateur domestique permet de retirer facilement.
 
-Dans ce cas, la formule [Confort](/#formules) est recommandée : à 89€, elle inclut le nettoyage des sièges en plus de l'habitacle, ce qui permet de traiter en profondeur les zones où le sable s'est accumulé au fil des semaines. Si la voiture est stationnée à Hyères, La Londe-les-Maures ou dans les environs, un [nettoyage intérieur à domicile à La Londe-les-Maures](/nettoyage-voiture-la-londe-les-maures) évite un trajet supplémentaire alors que la voiture est déjà pleine de sable.
+Dans ce cas, la formule [Confort](/#formules) est recommandée : à 95€, elle inclut le nettoyage des sièges en plus de l'habitacle, ce qui permet de traiter en profondeur les zones où le sable s'est accumulé au fil des semaines. Si la voiture est stationnée à Hyères, La Londe-les-Maures ou dans les environs, un [nettoyage intérieur à domicile à La Londe-les-Maures](/nettoyage-voiture-la-londe-les-maures) évite un trajet supplémentaire alors que la voiture est déjà pleine de sable.
 
 ## En résumé
 

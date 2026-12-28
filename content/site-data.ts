@@ -80,7 +80,7 @@ export const formulas: Formula[] = [
     id: "essentiel",
     name: "Essentiel",
     tagline: "L'entretien courant de votre intérieur, sans les sièges",
-    priceFrom: 59,
+    priceFrom: 65,
     duration: "1h15 à 1h30",
     features: [
       "Aspiration complète de l'habitacle",
@@ -100,7 +100,7 @@ export const formulas: Formula[] = [
     id: "confort",
     name: "Confort",
     tagline: "Le nettoyage complet de l'habitacle, sièges compris",
-    priceFrom: 89,
+    priceFrom: 95,
     duration: "2h à 2h30",
     features: ["Tout le contenu de la formule Essentiel", "+ Nettoyage des sièges"],
     badge: "La plus choisie",
@@ -171,7 +171,7 @@ export const whyUs = [
   {
     title: "Un prix clair",
     description:
-      "59 € ou 89 €, quelle que soit la taille de votre voiture. Un éventuel supplément vous est annoncé avant de commencer.",
+      "65 € ou 95 €, quelle que soit la taille de votre voiture. Un éventuel supplément vous est annoncé avant de commencer.",
   },
   {
     title: "Simple à réserver",
@@ -214,31 +214,28 @@ export const steps = [
 // Ajoutez une ligne pour chaque nouvelle paire de photos ; retirez-en une si
 // vous ne voulez plus l'afficher.
 
-// "formule" : affichée en étiquette sur la paire (ex : "Formule Essentiel").
-// Mettez "[FORMULE]" tant que vous n'avez pas confirmé laquelle a été
-// utilisée pour cette paire précise — ça affiche un repère visible plutôt
-// qu'une fausse information.
-export const beforeAfterItems = [
+// Photos affichées dans la section "Mes prestations" (aperçu de véhicules
+// nettoyés, sans montage avant/après).
+export const prestationsPhotos = [
   {
-    id: "ford-tableau",
-    label: "Ford F-150",
-    formule: "[FORMULE]",
-    before: "/images/galerie/avant-apres/ford-tableau-avant.webp",
-    after: "/images/galerie/avant-apres/ford-tableau-apres.webp",
+    id: "porsche-cayenne-volant",
+    label: "Porsche Cayenne",
+    src: "/images/galerie/prestations/porsche-cayenne-volant.webp",
   },
   {
-    id: "bmw-pied",
-    label: "BMW",
-    formule: "[FORMULE]",
-    before: "/images/galerie/avant-apres/bmw-pied-avant.webp",
-    after: "/images/galerie/avant-apres/bmw-pied-apres.webp",
+    id: "porsche-cayenne-sieges-arriere",
+    label: "Porsche Cayenne",
+    src: "/images/galerie/prestations/porsche-cayenne-sieges-arriere.webp",
   },
   {
-    id: "bmw-boite-gants",
-    label: "BMW",
-    formule: "[FORMULE]",
-    before: "/images/galerie/avant-apres/bmw-boite-gants-avant.webp",
-    after: "/images/galerie/avant-apres/bmw-boite-gants-apres.webp",
+    id: "honda-interieur",
+    label: "Honda",
+    src: "/images/galerie/prestations/honda-interieur.webp",
+  },
+  {
+    id: "berline-sieges-tissu",
+    label: "Berline",
+    src: "/images/galerie/prestations/berline-sieges-tissu.webp",
   },
 ];
 
@@ -301,7 +298,7 @@ export const faq = [
   {
     question: "Quelle formule choisir ?",
     answer:
-      "La formule Essentiel (59 €) convient pour un entretien courant : aspiration complète, plastiques, tapis et moquettes, vitres intérieures et coffre, sans les sièges. La formule Confort (89 €) reprend tout le contenu de l'Essentiel et ajoute le nettoyage des sièges.",
+      "La formule Essentiel (65 €) convient pour un entretien courant : aspiration complète, plastiques, tapis et moquettes, vitres intérieures et coffre, sans les sièges. La formule Confort (95 €) reprend tout le contenu de l'Essentiel et ajoute le nettoyage des sièges.",
   },
   {
     question: "Les sièges sont-ils nettoyés dans la formule Essentiel ?",
@@ -310,7 +307,7 @@ export const faq = [
   {
     question: "Le prix est-il le même pour toutes les voitures ?",
     answer:
-      "Oui, le prix est fixe : 59 € pour la formule Essentiel et 89 € pour la formule Confort, quelle que soit la taille de votre voiture. Des suppléments peuvent s'ajouter (véhicule très sale, poils d'animaux, traitements des plastiques ou du cuir).",
+      "Oui, le prix est fixe : 65 € pour la formule Essentiel et 95 € pour la formule Confort, quelle que soit la taille de votre voiture. Des suppléments peuvent s'ajouter (véhicule très sale, poils d'animaux, traitements des plastiques ou du cuir).",
   },
   {
     question: "Que se passe-t-il si mon véhicule est très sale ?",
@@ -343,8 +340,8 @@ export const seo = {
   title: "Nettoyage Auto Hyères & Toulon à Domicile | Hyères Auto Clean",
   titleTemplate: "%s | HYÈRES AUTO CLEAN",
   // Titre des aperçus de partage (Facebook, WhatsApp, X…).
-  ogTitle: "Hyères Auto Clean — Nettoyage intérieur auto à domicile, formules à 59 € et 89 €",
+  ogTitle: "Hyères Auto Clean — Nettoyage intérieur auto à domicile, formules à 65 € et 95 €",
   // ≤ 155 caractères : repris tel quel en meta description, og:description et
   // twitter:description (une seule source, voir app/layout.tsx).
-  description: "Nettoyage intérieur auto à domicile à Hyères, Toulon et alentours. Dès 59 €, déplacement gratuit, 7j/7.",
+  description: "Nettoyage intérieur auto à domicile à Hyères, Toulon et alentours. Dès 65 €, déplacement gratuit, 7j/7.",
 };

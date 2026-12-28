@@ -12,6 +12,7 @@ const navLinks = [
   { href: "#formules", label: "Formules" },
   { href: "#galerie", label: "Réalisations" },
   { href: "#avis", label: "Avis" },
+  { href: "#histoire", label: "Mon histoire" },
   { href: "/zone-intervention", label: "Zone" },
   { href: "/blog", label: "Blog" },
   { href: "#faq", label: "FAQ" },

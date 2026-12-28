@@ -61,7 +61,7 @@ Cette routine courte et régulière évite surtout les erreurs classiques qui fi
 
 L'entretien léger fait par vous-même garde l'habitacle agréable au quotidien, mais il a ses limites : un aspirateur domestique reste souvent moins puissant qu'un matériel professionnel pour les recoins et les tissus, et un nettoyage des sièges en profondeur demande du temps et un équipement adapté.
 
-Pour l'entretien régulier plus poussé, selon le rythme conseillé dans le tableau ci-dessus, deux options de [formules](/#formules) existent : la formule Essentiel (59€), qui couvre l'habitacle, les plastiques, les tapis, les vitres et le coffre, et la formule Confort (89€), qui ajoute le nettoyage des sièges quand l'usage du véhicule le justifie (famille, usage intensif, après l'été). Dans tous les cas, l'objectif reste un intérieur propre et agréable, à intervalles adaptés à votre usage réel.
+Pour l'entretien régulier plus poussé, selon le rythme conseillé dans le tableau ci-dessus, deux options de [formules](/#formules) existent : la formule Essentiel (65€), qui couvre l'habitacle, les plastiques, les tapis, les vitres et le coffre, et la formule Confort (95€), qui ajoute le nettoyage des sièges quand l'usage du véhicule le justifie (famille, usage intensif, après l'été). Dans tous les cas, l'objectif reste un intérieur propre et agréable, à intervalles adaptés à votre usage réel.
 
 ## En résumé
 

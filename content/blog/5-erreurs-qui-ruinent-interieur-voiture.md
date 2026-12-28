@@ -68,7 +68,7 @@ Un nettoyage régulier, environ tous les 1 à 3 mois selon l'usage du véhicule,
 
 Corriger ces cinq erreurs au quotidien suffit la plupart du temps à garder un habitacle agréable. Mais si plusieurs d'entre elles se sont accumulées pendant plusieurs mois, un nettoyage professionnel à domicile permet de repartir sur une base saine, sans avoir à y passer vous-même une journée entière.
 
-Selon l'état de l'habitacle, la formule [Essentiel à 59€](/#formules) (plastiques, tapis, vitres, coffre) convient pour un entretien courant, tandis que la formule [Confort à 89€](/#formules) ajoute le nettoyage approfondi des sièges si les tissus en ont besoin. Le traitement de protection des plastiques peut aussi être ajouté en supplément à +5€, notamment si le véhicule reste souvent garé en plein soleil.
+Selon l'état de l'habitacle, la formule [Essentiel à 65€](/#formules) (plastiques, tapis, vitres, coffre) convient pour un entretien courant, tandis que la formule [Confort à 95€](/#formules) ajoute le nettoyage approfondi des sièges si les tissus en ont besoin. Le traitement de protection des plastiques peut aussi être ajouté en supplément à +5€, notamment si le véhicule reste souvent garé en plein soleil.
 
 ## En résumé
 
