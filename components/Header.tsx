@@ -64,10 +64,10 @@ export function Header() {
           <Image
             src={withBasePath("/images/logo/logo-texte-blanc.webp")}
             alt={company.name}
-            width={1000}
-            height={249}
+            width={900}
+            height={432}
             priority
-            className="h-8 w-auto sm:h-9"
+            className="h-10 w-auto sm:h-12"
           />
         </a>
 
