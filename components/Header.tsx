@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { company } from "@/content/site-data";
@@ -20,45 +19,9 @@ const navLinks = [
 
 export function Header() {
   const [open, setOpen] = useState(false);
-  // Au-dessus du hero sombre (élément marqué data-header-overlay), la barre
-  // est transparente et se fond dans la scène ; elle redevient blanche dès
-  // que la section suivante passe dessous.
-  // Sur l'accueil, la page s'ouvre sur le hero : transparente dès le départ
-  // (pas de flash blanc avant l'hydratation).
-  const isHome = usePathname() === "/";
-  const [overHero, setOverHero] = useState(isHome);
-
-  useEffect(() => {
-    const hero = document.querySelector<HTMLElement>("[data-header-overlay]");
-    if (!hero) return;
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const headerHeight = document.querySelector("header")?.offsetHeight ?? 0;
-      setOverHero(hero.getBoundingClientRect().bottom > headerHeight);
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, []);
-
-  // Menu mobile ouvert : on repasse en blanc pour la lisibilité.
-  const transparent = overHero && !open;
 
   return (
-    <header
-      className={`sticky top-0 z-50 border-b transition-colors duration-500 ${
-        transparent ? "border-transparent bg-transparent" : "border-white/10 bg-purple"
-      }`}
-    >
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-purple">
       <Container className="flex h-16 items-center justify-between sm:h-20">
         <a href="#top" className="flex items-center">
           <Image

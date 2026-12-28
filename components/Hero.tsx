@@ -11,7 +11,6 @@ export function Hero() {
   return (
     <section
       id="top"
-      data-header-overlay
       className="relative overflow-hidden bg-gradient-to-b from-[#0f0f0f] to-[#2a2a2a]"
       style={{ marginTop: "calc(-1 * var(--header-h))" }}
     >
