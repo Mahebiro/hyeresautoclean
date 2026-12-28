@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, type ButtonHTMLAttributes, type ReactNode } from "react";
 import { gsap, hasFinePointer, prefersReducedMotion } from "../motion/gsap";
 
-type Variant = "primary" | "secondary" | "ghost" | "outlineLight";
+type Variant = "primary" | "secondary" | "ghost" | "outlineLight" | "purple";
 type Size = "md" | "lg";
 
 // Couleur de fond, et couleur de « remplissage » qui monte au survol.
@@ -27,6 +27,11 @@ const variantClasses: Record<Variant, { base: string; fill: string }> = {
   outlineLight: {
     base: "bg-transparent text-white hover:text-neutral-900 border border-white/50 disabled:text-white/40",
     fill: "bg-white",
+  },
+  // Boutons "Réserver" : fond pourpre de marque, texte blanc.
+  purple: {
+    base: "bg-purple text-white shadow-premium disabled:bg-neutral-500",
+    fill: "bg-purple-light",
   },
 };
 

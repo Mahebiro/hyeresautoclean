@@ -72,7 +72,7 @@ export default function ZoneInterventionPage() {
             </ul>
 
             <div className="mt-10 flex justify-center">
-              <Button href="/#reservation" size="lg">
+              <Button href="/#reservation" variant="purple" size="lg">
                 Réserver un nettoyage
               </Button>
             </div>

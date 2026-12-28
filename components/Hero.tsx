@@ -26,7 +26,7 @@ export function Hero() {
             titre H1 de la page (un seul H1, voir juste en dessous). */}
         <SplitLetters
           as="p"
-          className="font-display text-[2.6rem] font-black leading-[0.95] tracking-tight text-white sm:text-7xl lg:text-8xl"
+          className="font-display text-[2.6rem] font-semibold leading-[0.95] tracking-tight text-white sm:text-7xl lg:text-8xl"
         >
           {company.name}
         </SplitLetters>
@@ -38,7 +38,7 @@ export function Hero() {
         <p className="mt-6 max-w-xl text-lg text-neutral-100 sm:text-2xl">{company.slogan}</p>
 
         <div className="mt-9 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:gap-4">
-          <Button href="#reservation" size="lg">
+          <Button href="#reservation" variant="purple" size="lg">
             Réserver
           </Button>
           <Button href="#formules" variant="secondary" size="lg">

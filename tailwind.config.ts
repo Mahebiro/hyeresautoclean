@@ -30,6 +30,12 @@ const config: Config = {
           400: "#5aabff",
           500: "#2f8dff",
         },
+        // Pourpre de marque (boutons "Réserver" et barre d'en-tête), repris
+        // de la couleur exacte du logo fourni.
+        purple: {
+          DEFAULT: "#3614A9",
+          light: "#4c1ed1",
+        },
       },
       fontFamily: {
         // Chargées via next/font (app/layout.tsx) : variables CSS avec repli

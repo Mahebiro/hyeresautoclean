@@ -57,7 +57,7 @@ export function MobileActionBar() {
     >
       <a
         href="#reservation"
-        className="flex items-center justify-center rounded-full bg-white py-3 text-sm font-semibold text-neutral-900 shadow-premium"
+        className="flex items-center justify-center rounded-full bg-purple py-3 text-sm font-semibold text-white shadow-premium"
       >
         Réserver à partir de {prixMinimum} €
       </a>

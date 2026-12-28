@@ -56,7 +56,7 @@ export function Header() {
   return (
     <header
       className={`sticky top-0 z-50 border-b transition-colors duration-500 ${
-        transparent ? "border-transparent bg-transparent" : "border-white/10 bg-[#0f0f0f]/90 backdrop-blur"
+        transparent ? "border-transparent bg-transparent" : "border-white/10 bg-purple"
       }`}
     >
       <Container className="flex h-16 items-center justify-between sm:h-20">
@@ -97,7 +97,12 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <Button href="#reservation" size="md" variant="primary" className="hidden sm:inline-flex">
+          <Button
+            href="#reservation"
+            size="md"
+            variant="purple"
+            className="hidden border-2 border-white sm:inline-flex"
+          >
             Réserver
           </Button>
           <button
@@ -144,7 +149,13 @@ export function Header() {
               ),
             )}
             <div className="mt-2 px-3">
-              <Button href="#reservation" size="md" className="w-full" onClick={() => setOpen(false)}>
+              <Button
+                href="#reservation"
+                size="md"
+                variant="purple"
+                className="w-full"
+                onClick={() => setOpen(false)}
+              >
                 Réserver
               </Button>
             </div>
