@@ -20,7 +20,7 @@ export function Hero() {
         className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[min(900px,90vw)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-sky-300/[0.07] blur-3xl"
       />
 
-      <Container className="relative flex min-h-[88svh] flex-col items-center justify-center pb-16 pt-[calc(var(--header-h)+2rem)] text-center">
+      <Container className="relative flex flex-col items-center justify-center pb-20 pt-[calc(var(--header-h)+3rem)] text-center sm:pb-28 sm:pt-[calc(var(--header-h)+4rem)]">
         {/* Nom de la marque : visible et bien en vue, mais ce n'est pas le
             titre H1 de la page (un seul H1, voir juste en dessous). */}
         <SplitLetters
