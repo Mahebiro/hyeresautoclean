@@ -7,24 +7,44 @@ import { Stars } from "./ui/Stars";
 
 /**
  * Une seule ligne d'avis qui défile en continu (comme avant), mais qu'on
- * peut aussi attraper et glisser à la souris ou au doigt à tout moment :
- * le défilement automatique se met en pause pendant le glissé, puis reprend
- * depuis la position relâchée. Le HTML ne contient chaque avis qu'une fois
- * (les copies nécessaires à la boucle infinie sont ajoutées par le script).
+ * peut aussi attraper et glisser à la souris ou au doigt à tout moment, ou
+ * avancer avis par avis avec les flèches : le défilement automatique se met
+ * en pause pendant ce temps, puis reprend depuis la position relâchée. Le
+ * HTML ne contient chaque avis qu'une fois (les copies nécessaires à la
+ * boucle infinie sont ajoutées par le script).
  */
 export function AvisCarrousel({ items }: { items: AvisType[] }) {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
+  const prevBtnRef = useRef<HTMLButtonElement>(null);
+  const nextBtnRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const wrapper = wrapperRef.current;
     const track = trackRef.current;
-    if (!wrapper || !track || prefersReducedMotion() || items.length === 0) return;
+    const prevBtn = prevBtnRef.current;
+    const nextBtn = nextBtnRef.current;
+    if (!wrapper || !track || items.length === 0) return;
 
-    // Jusqu'ici (et pour les lecteurs qui préfèrent moins d'animations), la
-    // ligne est un simple conteneur à défilement natif (overflow-x-auto) :
-    // on ne passe au défilement continu + glissé par transform qu'à partir
-    // d'ici, une fois les copies nécessaires à la boucle en place.
+    if (prefersReducedMotion()) {
+      // Pas de défilement continu ni de glissé par transform : la ligne
+      // reste un conteneur à défilement natif, les flèches avancent d'un
+      // cran avec un scroll natif fluide.
+      const pas = () => wrapper.clientWidth * 0.85;
+      const onPrevClick = () => wrapper.scrollBy({ left: -pas(), behavior: "smooth" });
+      const onNextClick = () => wrapper.scrollBy({ left: pas(), behavior: "smooth" });
+      prevBtn?.addEventListener("click", onPrevClick);
+      nextBtn?.addEventListener("click", onNextClick);
+      return () => {
+        prevBtn?.removeEventListener("click", onPrevClick);
+        nextBtn?.removeEventListener("click", onNextClick);
+      };
+    }
+
+    // Jusqu'ici, la ligne est un simple conteneur à défilement natif
+    // (overflow-x-auto) : on ne passe au défilement continu + glissé par
+    // transform qu'à partir d'ici, une fois les copies nécessaires à la
+    // boucle en place.
     wrapper.classList.remove("overflow-x-auto");
     wrapper.classList.add("avis-rangee");
 
@@ -100,6 +120,33 @@ export function AvisCarrousel({ items }: { items: AvisType[] }) {
     track.addEventListener("pointerenter", slow);
     track.addEventListener("pointerleave", resume);
 
+    // --- Flèches : avance d'un avis exactement, dans un sens ou l'autre ----
+    const pasPourcent = 50 / items.length;
+    let stepTween: gsap.core.Tween | undefined;
+
+    const allerVers = (delta: number) => {
+      dragging = false;
+      loop.pause();
+      stepTween?.kill();
+      const actuel = Number(gsap.getProperty(track, "xPercent"));
+      let cible = actuel + delta;
+      while (cible < -50) cible += 50;
+      while (cible > 0) cible -= 50;
+      stepTween = gsap.to(track, {
+        xPercent: cible,
+        duration: 0.5,
+        ease: "power2.out",
+        onComplete: () => {
+          loop.kill();
+          demarrer(cible);
+        },
+      });
+    };
+    const onPrevClick = () => allerVers(pasPourcent);
+    const onNextClick = () => allerVers(-pasPourcent);
+    prevBtn?.addEventListener("click", onPrevClick);
+    nextBtn?.addEventListener("click", onNextClick);
+
     return () => {
       track.removeEventListener("pointerdown", onPointerDown);
       track.removeEventListener("pointermove", onPointerMove);
@@ -107,6 +154,9 @@ export function AvisCarrousel({ items }: { items: AvisType[] }) {
       track.removeEventListener("pointercancel", onPointerUp);
       track.removeEventListener("pointerenter", slow);
       track.removeEventListener("pointerleave", resume);
+      prevBtn?.removeEventListener("click", onPrevClick);
+      nextBtn?.removeEventListener("click", onNextClick);
+      stepTween?.kill();
       loop?.kill();
       clones.forEach((clone) => clone.remove());
       gsap.set(track, { clearProps: "transform" });
@@ -116,12 +166,34 @@ export function AvisCarrousel({ items }: { items: AvisType[] }) {
   }, [items]);
 
   return (
-    <div ref={wrapperRef} className="overflow-x-auto">
-      <div ref={trackRef} className="avis-piste flex w-max">
-        {items.map((item) => (
-          <CarteAvis key={item.id} avis={item} />
-        ))}
+    <div className="relative">
+      <button
+        ref={prevBtnRef}
+        type="button"
+        aria-label="Avis précédent"
+        className="absolute left-1 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-veniceblue/15 bg-white text-veniceblue shadow-premium transition-colors hover:bg-rockblue/15 sm:left-3 sm:h-12 sm:w-12"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </button>
+      <div ref={wrapperRef} className="overflow-x-auto">
+        <div ref={trackRef} className="avis-piste flex w-max">
+          {items.map((item) => (
+            <CarteAvis key={item.id} avis={item} />
+          ))}
+        </div>
       </div>
+      <button
+        ref={nextBtnRef}
+        type="button"
+        aria-label="Avis suivant"
+        className="absolute right-1 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-veniceblue/15 bg-white text-veniceblue shadow-premium transition-colors hover:bg-rockblue/15 sm:right-3 sm:h-12 sm:w-12"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+          <path d="M9 18l6-6-6-6" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </button>
     </div>
   );
 }
