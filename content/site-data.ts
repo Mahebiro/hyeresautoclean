@@ -242,6 +242,32 @@ export const beforeAfterItems = [
   },
 ];
 
+// Avant/après affichés juste avant les formules, sur la page d'accueil
+// (section distincte de la galerie "Réalisations" ci-dessus).
+export const accueilBeforeAfterItems = [
+  {
+    id: "fiat-tipo",
+    label: "Fiat Tipo",
+    formule: "[FORMULE]",
+    before: "/images/galerie/accueil/fiat-tipo-avant.webp",
+    after: "/images/galerie/accueil/fiat-tipo-apres.webp",
+  },
+  {
+    id: "mercedes-vito",
+    label: "Mercedes Vito",
+    formule: "[FORMULE]",
+    before: "/images/galerie/accueil/mercedes-vito-avant.webp",
+    after: "/images/galerie/accueil/mercedes-vito-apres.webp",
+  },
+  {
+    id: "audi-console",
+    label: "Audi",
+    formule: "[FORMULE]",
+    before: "/images/galerie/accueil/audi-console-avant.webp",
+    after: "/images/galerie/accueil/audi-console-apres.webp",
+  },
+];
+
 // --- FAQ ---------------------------------------------------------------
 
 export const faq = [

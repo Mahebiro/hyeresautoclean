@@ -215,3 +215,15 @@ html.lenis body {
     transition: none;
   }
 }
+
+/* --- Badge d'hébergeur (ex. "Powered by Netlify") ------------------------ */
+/* Ce badge n'est pas dans notre code : il est ajouté par l'hébergeur lui-même
+   au moment de servir le site (réglage à désactiver dans son tableau de
+   bord). Cette règle le masque par sécurité s'il réapparaît, sans empêcher
+   le bouton "Réserver" (toujours au-dessus grâce à son propre z-index). */
+#netlify-badge,
+.netlify-badge,
+a[href*="netlify.com"][class*="badge"],
+a[id*="netlify-badge"] {
+  display: none !important;
+}
