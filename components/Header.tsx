@@ -60,19 +60,15 @@ export function Header() {
       }`}
     >
       <Container className="flex h-16 items-center justify-between sm:h-20">
-        <a href="#top" className="flex items-center gap-2.5">
+        <a href="#top" className="flex items-center">
           <Image
-            src={withBasePath("/images/logo/logo.jpg")}
-            alt="Logo Hyères Auto Clean"
-            width={40}
-            height={40}
-            className="rounded-lg"
+            src={withBasePath("/images/logo/logo-texte-blanc.webp")}
+            alt={company.name}
+            width={1000}
+            height={249}
+            priority
+            className="h-8 w-auto sm:h-9"
           />
-          <span
-            className="font-display text-sm font-bold tracking-wide text-white sm:text-base"
-          >
-            {company.name}
-          </span>
         </a>
 
         <nav className="hidden items-center gap-8 lg:flex">
